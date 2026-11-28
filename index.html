@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 동료와 일하는 법 · 실습 페이지</title>
+<meta name="description" content="부산대학교 직원·조교 Google Workspace with Gemini 교육 실습 페이지">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#FFFBF3; --card:#FFFFFF; --cream:#FFF5DC; --line:#F1E2B8; --accent:#F29900; --accent-d:#E37400;
+  --hi:#FFD866; --ink:#202124; --muted:#5F6368; --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,Arial,"Malgun Gothic",sans-serif;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:56px 0 40px;background:
+  radial-gradient(900px 420px at 100% 0%, #FFE3A3 0%, rgba(255,227,163,0) 60%),
+  radial-gradient(700px 380px at 0% 100%, #FFF0CC 0%, rgba(255,240,204,0) 60%), var(--bg)}
+.kicker{color:#1A73E8;font-weight:700;font-size:15px;margin:0 0 10px}
+.hero h1{font-size:clamp(34px,6vw,56px);line-height:1.15;margin:0 0 14px;letter-spacing:-.02em}
+.hero h1 small{display:block;font-size:.5em;color:var(--muted);font-weight:700;margin-top:8px;letter-spacing:0}
+.hero .sub{font-size:18px;color:var(--muted);margin:0 0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+.chip.orange{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;font:inherit;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;color:var(--ink);transition:background .15s,border-color .15s}
+.btn:hover{background:var(--cream);border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-d)}
+.btn.mail{border-color:var(--accent);color:var(--accent-d)}
+.btn.big{font-size:17px;padding:14px 22px}
+.btn-sm{display:inline-block;border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 10px;font-size:13px;font-weight:600;text-decoration:none}
+
+/* nav */
+nav.tabs{position:sticky;top:0;z-index:20;background:rgba(255,251,243,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+nav.tabs .wrap::-webkit-scrollbar{display:none}
+nav.tabs a{flex:none;text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px;color:var(--muted)}
+nav.tabs a.on{background:var(--accent);color:#fff}
+
+/* parts */
+.part{padding:48px 0 8px}
+.part-head{margin-bottom:20px}
+.tag{display:inline-block;background:var(--accent);color:#fff;font-weight:700;font-size:13px;border-radius:999px;padding:4px 12px}
+.part h2{font-size:clamp(26px,4vw,36px);margin:10px 0 6px;letter-spacing:-.01em}
+.lead{color:var(--muted);margin:0;max-width:820px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin:0 0 16px}
+.panel h3{margin:0 0 12px;font-size:19px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.panel-head h3{margin:0}
+.count{font-weight:700;color:var(--accent-d)}
+.muted{color:var(--muted);margin:-6px 0 12px;font-size:14px}
+
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.check{display:flex;gap:10px;align-items:flex-start;background:var(--cream);border-radius:12px;padding:12px 14px;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--accent);margin-top:2px;flex:none}
+.check b{display:block;color:var(--accent-d)}
+.check span{font-size:14px;color:var(--ink)}
+.check input:checked + span{opacity:.55}
+
+.trouble,.idea{border-top:1px solid var(--line);padding:10px 0}
+.trouble:first-of-type{border-top:0}
+.trouble summary,.idea summary{cursor:pointer;font-weight:700}
+.trouble p{margin:8px 0 0;color:var(--muted)}
+
+/* cards */
+.cards{display:grid;gap:16px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px}
+.card.practice{border:2px solid var(--hi);box-shadow:0 6px 20px rgba(242,153,0,.08)}
+.card-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.card h3{margin:0;font-size:21px}
+.badge{font-size:13px;font-weight:800;border-radius:8px;padding:3px 10px}
+.badge.practice{background:var(--accent);color:#fff}
+.badge.demo{background:var(--cream);color:var(--accent-d)}
+.badge.try{background:#E8F0FE;color:#1A73E8}
+.where{margin:10px 0 0;color:var(--muted);font-size:14px}
+.where b{color:var(--accent-d);margin-right:6px}
+.steps{margin:12px 0;padding-left:22px}
+.steps li{margin:4px 0}
+.sub{font-size:13px;font-weight:800;color:var(--accent-d);margin:16px 0 6px;letter-spacing:.02em}
+
+.prompt{border:1px solid var(--line);border-radius:12px;margin:8px 0;overflow:hidden;background:#FFFDF8}
+.prompt-head{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--cream);font-weight:700;font-size:14px}
+.prompt pre,.file-pre{margin:0;padding:12px 14px;white-space:pre-wrap;font-family:inherit;font-size:15px;line-height:1.65}
+.copy{border:0;background:var(--accent);color:#fff;font:inherit;font-size:13px;font-weight:700;border-radius:8px;padding:5px 12px;cursor:pointer}
+.copy:hover{background:var(--accent-d)}
+.copy.done{background:#1E8E3E}
+
+.file{border:1px dashed var(--accent);border-radius:12px;margin:6px 0;background:#fff}
+.file summary{cursor:pointer;padding:10px 14px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.fname{font-weight:700}
+.fdesc{font-size:13px;color:var(--muted)}
+.file-actions{display:flex;gap:8px;padding:0 14px 8px}
+.file-pre{border-top:1px solid var(--line);max-height:320px;overflow:auto;font-size:14px;background:#FFFDF8}
+
+.tip{margin-top:14px;background:var(--cream);border-radius:12px;padding:12px 14px;font-size:14px}
+.tip b{display:block;color:var(--accent-d);margin-bottom:2px}
+
+.mini-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.mini{background:var(--cream);border-radius:12px;padding:12px 14px}
+.mini b{display:block;color:var(--accent-d)}
+.mini span{font-size:14px}
+.ideas .idea:first-child{border-top:0}
+.idea .prompt{margin-top:10px}
+
+.lib{list-style:none;margin:0;padding:0}
+.lib li{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding:10px 0;border-top:1px solid var(--line)}
+.lib li:first-child{border-top:0}
+.lib a{font-weight:700;color:var(--accent-d)}
+.lib span{font-size:14px;color:var(--muted)}
+.center{text-align:center;margin:24px 0}
+
+footer{margin-top:48px;padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.2s}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (max-width:640px){
+  .card,.panel{padding:18px 16px}
+  .prompt pre{font-size:14px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">✦ 부산대학교 직원·조교 Google Workspace 교육</p>
+    <h1>AI 동료와 일하는 법<small>Google Workspace with Gemini</small></h1>
+    <p class="sub">반복 업무는 맡기고, 판단에 집중하는 대학 행정</p>
+    <div class="chips">
+      <span class="chip orange">150분 실습 과정</span>
+      <span class="chip">11. 30.(월) · 12. 1.(화) · 12. 2.(수) · 12. 3.(목)</span>
+      <span class="chip">13:30 – 16:00</span>
+    </div>
+    <div class="btn-row"><a class="btn primary" href="https://docs.google.com/presentation/d/1l9KwlApkfk2OTNjXumU63VvsEr9vP9VjE291uexOUvg/edit?usp=sharing" target="_blank" rel="noopener">강의안 보기 ↗</a><a class="btn" href="#files">실습 자료 받기</a></div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="파트 이동"><div class="wrap"><a href="#start">시작</a><a href="#side">사이드 패널</a><a href="#notebook">Notebook</a><a href="#skill">스킬</a><a href="#studio">Studio</a><a href="#meet">Meet</a><a href="#files">자료실</a><a href="#wrap">마무리</a></div></nav>
+
+<main class="wrap">
+<section id="start" class="part">
+<div class="part-head"><span class="tag">시작 전 준비</span><h2>오프닝</h2><p class="lead">로그인 확인과 일 맡기는 4요소. 오늘 모든 실습에 4요소를 적용합니다.</p></div>
+<div class="panel"><div class="panel-head"><h3>시작 전 확인하기</h3><span id="chk-count" class="count">0 / 6</span></div><div class="checks"><label class="check"><input type="checkbox" data-key="chk0"><span><b>학교 계정 로그인</b>Chrome 오른쪽 위 프로필이 @pusan.ac.kr 계정인지 확인</span></label><label class="check"><input type="checkbox" data-key="chk1"><span><b>Gemini 버튼</b>Gmail·Docs 오른쪽 위에 Gemini 버튼이 보이는지 확인</span></label><label class="check"><input type="checkbox" data-key="chk2"><span><b>Gemini 앱 접속</b>gemini.google.com에 학교 계정으로 접속되는지 확인</span></label><label class="check"><input type="checkbox" data-key="chk3"><span><b>Chrome 브라우저</b>개인 계정은 로그아웃하거나 별도 프로필로 분리</span></label><label class="check"><input type="checkbox" data-key="chk4"><span><b>실습 자료</b>이 페이지의 자료실 또는 공유 실습 폴더가 열리는지 확인</span></label><label class="check"><input type="checkbox" data-key="chk5"><span><b>막히면 손들기</b>로그인·화면 문제는 보조강사가 바로 지원</span></label></div></div><div class="panel"><h3>막혔을 때</h3><details class="trouble"><summary>Gemini 버튼이 안 보여요</summary><p>오른쪽 위 프로필이 학교 계정인지 먼저 확인합니다. 개인 Gmail 계정으로 열려 있으면 버튼이 다르게 보이거나 없습니다. 학교 계정이 맞는데도 없으면 새로고침 후 보조강사를 불러 주세요.</p></details><details class="trouble"><summary>사이드 패널이 &#x27;이 파일을 읽을 수 없다&#x27;고 해요</summary><p>파일을 Google 문서·시트 형식으로 열었는지 확인합니다. .txt·.csv 파일은 Drive에서 열기 → Google 문서(또는 시트)로 열기를 먼저 해 주세요.</p></details><details class="trouble"><summary>답변이 영어로 나와요</summary><p>프롬프트 끝에 &quot;한국어로 답해 줘&quot;를 붙입니다.</p></details><details class="trouble"><summary>결과가 너무 길거나 엉뚱해요</summary><p>4요소 중 빠진 것을 채웁니다. 특히 형식(분량·표·문장 수)과 제약(넣지 말 것)을 적으면 좋아집니다.</p></details></div><div class="cards"><article class="card try"><div class="card-top"><span class="badge try">따라 하기</span><h3>AI 동료에게 일 맡기는 4요소</h3></div>
+<p class="where"><b>어디서</b> Gemini 앱</p>
+<div class="btn-row"><a class="btn" href="https://gemini.google.com" target="_blank" rel="noopener">Gemini 열기 ↗</a></div>
+<ol class="steps"><li>역할 · 누구의 입장에서 쓰는지</li><li>맥락 · 대상, 상황, 이전 경과</li><li>형식 · 분량, 말투, 구성</li><li>제약 · 넣지 말아야 할 내용</li></ol>
+<div class="prompts"><p class="sub">프롬프트</p><div class="prompt"><div class="prompt-head"><span>4요소 없이</span>
+<button class="copy" data-copy="휴학 문의 답장 써줘">복사</button></div><pre>휴학 문의 답장 써줘</pre></div><div class="prompt"><div class="prompt-head"><span>4요소를 넣으면</span>
+<button class="copy" data-copy="너는 부산대학교 학사지원팀 담당자야. 다음 학기 일반휴학 신청 기간을 묻는 학부 2학년 학생에게 보낼 답장을 써 줘. 정중한 말투로 5문장 이내로 쓰고, 확정되지 않은 날짜는 [확인 필요]로 표시해 줘.">복사</button></div><pre>너는 부산대학교 학사지원팀 담당자야. 다음 학기 일반휴학 신청 기간을 묻는 학부 2학년 학생에게 보낼 답장을 써 줘. 정중한 말투로 5문장 이내로 쓰고, 확정되지 않은 날짜는 [확인 필요]로 표시해 줘.</pre></div></div>
+<div class="tip"><b>확인할 점</b>두 프롬프트를 차례로 넣고 결과를 비교해 보세요.</div>
+</article></div></section>
+<section id="side" class="part">
+<div class="part-head"><span class="tag">옆자리 비서</span><h2>Part 1 · 사이드 패널</h2><p class="lead">Gmail·Drive·Docs·Sheets·Slides 오른쪽 위 Gemini 버튼. 지금 열려 있는 메일·문서를 자동으로 참고하고, 다른 파일은 @로 불러옵니다.</p></div>
+<div class="cards"><article class="card demo"><div class="card-top"><span class="badge demo">시연</span><h3>Gmail ① 긴 메일 스레드 요약</h3></div>
+<p class="where"><b>어디서</b> Gmail 사이드 패널</p>
+<div class="btn-row"><a class="btn" href="https://mail.google.com" target="_blank" rel="noopener">Gmail 열기 ↗</a><button class="btn mail" data-subject="[2027 신입생 오리엔테이션] 준비 업무 정리" data-file="02_ot_prep_mail_thread.txt">✉ Gmail로 나에게 보내기</button></div>
+<ol class="steps"><li>아래 버튼으로 예시 메일을 나에게 보내기 (받는 사람에 내 주소 입력)</li><li>받은 메일을 열고 오른쪽 위 Gemini 버튼</li><li>프롬프트 붙여 넣기</li></ol>
+<div class="files"><p class="sub">실습 자료</p><details class="file"><summary><span class="fname">02_신입생OT_준비_메일스레드.txt</span><span class="fdesc">Gmail 스레드 요약 · 실습 ③ 트래커</span></summary>
+<div class="file-actions"><button class="copy" data-copy="제목: [2027 신입생 오리엔테이션] 준비 업무 정리
+
+──────── 메일 1 ────────
+보낸 사람: 박지현 팀장
+받는 사람: OT 준비팀
+
+안녕하세요, 팀장 박지현입니다.
+2027 신입생 오리엔테이션 준비 업무를 아래와 같이 나눕니다.
+
+- 행사장(대강당) 대관 확정: 이서준 주무관, 1월 10일까지
+- 학과별 참석 인원 취합: 최유나 조교, 1월 17일까지
+- 기념품 견적 3곳 비교: 정하은 주무관, 1월 15일까지
+- 안내 책자 원고 취합: 이서준 주무관, 1월 24일까지
+
+예산은 지난해와 같은 수준(약 1,200만 원)으로 잡아 주세요.
+행사 날짜는 2월 20일(금)로 잠정 결정했습니다.
+
+──────── 메일 2 ────────
+보낸 사람: 정하은 주무관
+받는 사람: OT 준비팀
+
+기념품 견적은 업체 2곳까지 받았고, 나머지 1곳은 1월 16일에 받을 예정이라
+마감을 하루 늦춰도 될지 여쭙니다.
+그리고 올해는 텀블러 대신 에코백으로 바꾸자는 의견이 있었는데 결정이 필요합니다.
+
+──────── 메일 3 ────────
+보낸 사람: 최유나 조교
+받는 사람: OT 준비팀
+
+학과별 인원은 현재 14개 학과 중 9개 학과가 회신했습니다.
+나머지 5개 학과는 1월 15일에 한 번 더 요청하겠습니다.
+그런데 대강당 좌석이 1,000석인데, 지금 추세면 1,100명이 넘을 수 있어서
+2회차 운영을 검토해야 할 것 같습니다.
+
+──────── 메일 4 ────────
+보낸 사람: 박지현 팀장
+받는 사람: OT 준비팀
+
+기념품 마감은 1월 16일로 연장합니다. 에코백 여부는 다음 주 회의에서 정하겠습니다.
+2회차 운영은 인원 취합이 끝나면 다시 판단하겠습니다.
+이서준 주무관님은 대강당 오후 시간대도 함께 가예약해 주세요.
+
+※ 실습용 가상 메일입니다.
+">내용 복사</button>
+<a class="btn-sm" href="files/02_ot_prep_mail_thread.txt" download="02_신입생OT_준비_메일스레드.txt">내려받기</a></div>
+<pre class="file-pre">제목: [2027 신입생 오리엔테이션] 준비 업무 정리
+
+──────── 메일 1 ────────
+보낸 사람: 박지현 팀장
+받는 사람: OT 준비팀
+
+안녕하세요, 팀장 박지현입니다.
+2027 신입생 오리엔테이션 준비 업무를 아래와 같이 나눕니다.
+
+- 행사장(대강당) 대관 확정: 이서준 주무관, 1월 10일까지
+- 학과별 참석 인원 취합: 최유나 조교, 1월 17일까지
+- 기념품 견적 3곳 비교: 정하은 주무관, 1월 15일까지
+- 안내 책자 원고 취합: 이서준 주무관, 1월 24일까지
+
+예산은 지난해와 같은 수준(약 1,200만 원)으로 잡아 주세요.
+행사 날짜는 2월 20일(금)로 잠정 결정했습니다.
+
+──────── 메일 2 ────────
+보낸 사람: 정하은 주무관
+받는 사람: OT 준비팀
+
+기념품 견적은 업체 2곳까지 받았고, 나머지 1곳은 1월 16일에 받을 예정이라
+마감을 하루 늦춰도 될지 여쭙니다.
+그리고 올해는 텀블러 대신 에코백으로 바꾸자는 의견이 있었는데 결정이 필요합니다.
+
+──────── 메일 3 ────────
+보낸 사람: 최유나 조교
+받는 사람: OT 준비팀
+
+학과별 인원은 현재 14개 학과 중 9개 학과가 회신했습니다.
+나머지 5개 학과는 1월 15일에 한 번 더 요청하겠습니다.
+그런데 대강당 좌석이 1,000석인데, 지금 추세면 1,100명이 넘을 수 있어서
+2회차 운영을 검토해야 할 것 같습니다.
+
+──────── 메일 4 ────────
+보낸 사람: 박지현 팀장
+받는 사람: OT 준비팀
+
+기념품 마감은 1월 16일로 연장합니다. 에코백 여부는 다음 주 회의에서 정하겠습니다.
+2회차 운영은 인원 취합이 끝나면 다시 판단하겠습니다.
+이서준 주무관님은 대강당 오후 시간대도 함께 가예약해 주세요.
+
+※ 실습용 가상 메일입니다.
+</pre></details></div>
+<div class="prompts"><p class="sub">프롬프트</p><div class="prompt"><div class="prompt-head"><span>기본</span>
+<button class="copy" data-copy="이 메일 스레드를 요약해 줘. 결정된 사항, 아직 결정되지 않은 질문, 담당자별 할 일과 마감일을 표로 정리해 줘.">복사</button></div><pre>이 메일 스레드를 요약해 줘. 결정된 사항, 아직 결정되지 않은 질문, 담당자별 할 일과 마감일을 표로 정리해 줘.</pre></div></div>
+<div class="tip"><b>확인할 점</b>요약에 빠진 내용이 없는지 원문과 한 번 대조합니다.</div>
+</article><article class="card practice"><div class="card-top"><span class="badge practice">실습 ①</span><h3>학생 문의 회신 초안 3종</h3></div>
+<p class="where"><b>어디서</b> Gmail 사이드 패널</p>
+<div class="btn-row"><a class="btn" href="https://mail.google.com" target="_blank" rel="noopener">Gmail 열기 ↗</a><button class="btn mail" data-subject="휴학 신청 기간 문의드립니다" data-file="01_leave_inquiry_mail.txt">✉ Gmail로 나에게 보내기</button></div>
+<ol class="steps"><li>할 일 · 휴학 문의 메일을 나에게 보내고 열기</li><li>요청하기 · 4요소를 넣어 회신 초안 3종 요청</li><li>결과 확인 · 사실 관계 확인 후 하나를 골라 다듬기</li></ol>
+<div class="files"><p class="sub">실습 자료</p><details class="file"><summary><span class="fname">01_휴학문의_메일.txt</span><span class="fdesc">실습 ① 학생 문의 회신 초안</span></summary>
+<div class="file-actions"><button class="copy" data-copy="제목: 휴학 신청 기간 문의드립니다
+
+학사지원팀 선생님께,
+
+안녕하세요. 사회학과 2학년 김민준입니다.
+다음 학기에 휴학을 하려고 하는데 몇 가지 여쭤보고 싶어 메일 드립니다.
+
+1. 일반휴학 신청 기간이 언제부터 언제까지인가요?
+2. 등록금을 내기 전에 신청해야 하나요, 내고 나서 해도 되나요?
+3. 1학기만 휴학하고 2학기에 바로 복학하려면 따로 신청해야 하나요?
+4. 군휴학을 하게 되면 추가로 내야 하는 서류가 있나요?
+
+학교 홈페이지 공지를 찾아봤는데 작년 공지만 보여서 문의드립니다.
+바쁘신데 확인해 주시면 감사하겠습니다.
+
+김민준 드림
+(학번 2025-00000 / 연락처 010-0000-0000)
+
+※ 실습용 가상 메일입니다.
+">내용 복사</button>
+<a class="btn-sm" href="files/01_leave_inquiry_mail.txt" download="01_휴학문의_메일.txt">내려받기</a></div>
+<pre class="file-pre">제목: 휴학 신청 기간 문의드립니다
+
+학사지원팀 선생님께,
+
+안녕하세요. 사회학과 2학년 김민준입니다.
+다음 학기에 휴학을 하려고 하는데 몇 가지 여쭤보고 싶어 메일 드립니다.
+
+1. 일반휴학 신청 기간이 언제부터 언제까지인가요?
+2. 등록금을 내기 전에 신청해야 하나요, 내고 나서 해도 되나요?
+3. 1학기만 휴학하고 2학기에 바로 복학하려면 따로 신청해야 하나요?
+4. 군휴학을 하게 되면 추가로 내야 하는 서류가 있나요?
+
+학교 홈페이지 공지를 찾아봤는데 작년 공지만 보여서 문의드립니다.
+바쁘신데 확인해 주시면 감사하겠습니다.
+
+김민준 드림
+(학번 2025-00000 / 연락처 010-0000-0000)
+
+※ 실습용 가상 메일입니다.
+</pre></details></div>
+<div class="prompts"><p class="sub">프롬프트</p><div class="prompt"><div class="prompt-head"><span>기본</span>
+<button class="copy" data-copy="너는 부산대학교 학사지원팀 담당자야. 이 메일을 보낸 학생에게 보낼 회신 초안을 정중한 버전, 간결한 버전, 영문 버전 3가지로 써 줘. 학생이 물은 4가지 질문에 모두 답하고, 확정되지 않은 날짜나 규정은 [확인 필요]로 표시해 줘.">복사</button></div><pre>너는 부산대학교 학사지원팀 담당자야. 이 메일을 보낸 학생에게 보낼 회신 초안을 정중한 버전, 간결한 버전, 영문 버전 3가지로 써 줘. 학생이 물은 4가지 질문에 모두 답하고, 확정되지 않은 날짜나 규정은 [확인 필요]로 표시해 줘.</pre></div><div class="prompt"><div class="prompt-head"><span>더 해 보기</span>
+<button class="copy" data-copy="정중한 버전을 카카오톡 채널 답변용으로 3문장 이내로 줄여 줘.">복사</button></div><pre>정중한 버전을 카카오톡 채널 답변용으로 3문장 이내로 줄여 줘.</pre></div></div>
+<div class="tip"><b>확인할 점</b>날짜·금액·규정 조항은 반드시 직접 확인한 뒤 발송합니다.</div>
+</article><article class="card demo"><div class="card-top"><span class="badge demo">시연</span><h3>Drive ① 여러 파일 한 번에 요약</h3></div>
+<p class="where"><b>어디서</b> Drive 사이드 패널</p>
+<div class="btn-row"><a class="btn" href="https://drive.google.com" target="_blank" rel="noopener">Drive 열기 ↗</a></div>
+<ol class="steps"><li>세 파일을 Drive 폴더 하나에 올리기</li><li>Ctrl(⌘)을 누른 채 세 파일 선택</li><li>오른쪽 위 Gemini 버튼 → 프롬프트 붙여 넣기</li></ol>
+<div class="files"><p class="sub">실습 자료</p><details class="file"><summary><span class="fname">06_2026신입생OT_계획.txt</span><span class="fdesc">Drive 여러 파일 요약</span></summary>
+<div class="file-actions"><button class="copy" data-copy="2026 신입생 오리엔테이션 운영 계획 (실습용 가상 자료)
+
+1. 일시: 2026. 2. 19.(목) 10:00 ~ 16:00
+2. 장소: 대강당(1,000석), 학과별 분반 장소는 각 단과대학 강의실
+3. 대상: 2026학년도 신입생 약 980명
+4. 주관: 학생지원과 / 협조: 각 단과대학 행정실, 총학생회
+5. 주요 프로그램
+  - 10:00 총장 환영사, 대학 생활 안내
+  - 11:00 학사 제도 안내(수강신청, 졸업 요건)
+  - 13:00 학과별 분반 모임
+  - 15:00 캠퍼스 투어(희망자)
+6. 담당
+  - 행사 총괄: 박지현 팀장
+  - 대관·시설: 이서준 주무관
+  - 기념품·인쇄물: 정하은 주무관
+  - 학과 연락: 최유나 조교
+7. 예산: 약 1,150만 원 (세부 내역은 예산 파일 참고)
+">내용 복사</button>
+<a class="btn-sm" href="files/06_ot2026_plan.txt" download="06_2026신입생OT_계획.txt">내려받기</a></div>
+<pre class="file-pre">2026 신입생 오리엔테이션 운영 계획 (실습용 가상 자료)
+
+1. 일시: 2026. 2. 19.(목) 10:00 ~ 16:00
+2. 장소: 대강당(1,000석), 학과별 분반 장소는 각 단과대학 강의실
+3. 대상: 2026학년도 신입생 약 980명
+4. 주관: 학생지원과 / 협조: 각 단과대학 행정실, 총학생회
+5. 주요 프로그램
+  - 10:00 총장 환영사, 대학 생활 안내
+  - 11:00 학사 제도 안내(수강신청, 졸업 요건)
+  - 13:00 학과별 분반 모임
+  - 15:00 캠퍼스 투어(희망자)
+6. 담당
+  - 행사 총괄: 박지현 팀장
+  - 대관·시설: 이서준 주무관
+  - 기념품·인쇄물: 정하은 주무관
+  - 학과 연락: 최유나 조교
+7. 예산: 약 1,150만 원 (세부 내역은 예산 파일 참고)
+</pre></details><details class="file"><summary><span class="fname">07_2026신입생OT_예산.csv</span><span class="fdesc">Drive 여러 파일 요약</span></summary>
+<div class="file-actions"><button class="copy" data-copy="항목,세부 내용,수량,단가(원),금액(원),비고
+기념품,텀블러,1000,4500,4500000,업체 A
+안내 책자,48쪽 컬러 인쇄,1000,2800,2800000,
+현수막·배너,대강당 및 교내,12,120000,1440000,
+음향·영상 장비,대강당 장비 대여,1,1300000,1300000,
+다과,분반 모임 다과,1000,1200,1200000,
+기타,예비비,1,260000,260000,
+합계,,,,11500000,
+">내용 복사</button>
+<a class="btn-sm" href="files/07_ot2026_budget.csv" download="07_2026신입생OT_예산.csv">내려받기</a></div>
+<pre class="file-pre">항목,세부 내용,수량,단가(원),금액(원),비고
+기념품,텀블러,1000,4500,4500000,업체 A
+안내 책자,48쪽 컬러 인쇄,1000,2800,2800000,
+현수막·배너,대강당 및 교내,12,120000,1440000,
+음향·영상 장비,대강당 장비 대여,1,1300000,1300000,
+다과,분반 모임 다과,1000,1200,1200000,
+기타,예비비,1,260000,260000,
+합계,,,,11500000,
+</pre></details><details class="file"><summary><span class="fname">08_2026신입생OT_결과보고.txt</span><span class="fdesc">Drive 여러 파일 요약</span></summary>
+<div class="file-actions"><button class="copy" data-copy="2026 신입생 오리엔테이션 결과 보고 (실습용 가상 자료)
+
+1. 참석 인원: 신입생 932명 (대상 대비 95%)
+2. 집행 예산: 11,320,000원 (계획 대비 18만 원 절감)
+3. 만족도 조사 (응답 612명, 5점 만점)
+  - 전체 만족도 4.1
+  - 학사 제도 안내 3.6 (설명이 길고 자료가 부족했다는 의견 다수)
+  - 학과별 분반 모임 4.4
+4. 개선 사항
+  - 대강당 좌석이 부족해 일부 학생이 서서 참여함 → 내년에는 2회차 운영 검토
+  - 기념품(텀블러) 선호도가 낮음 → 에코백 등 대체 품목 검토
+  - 학사 제도 안내는 자료를 미리 배포하고 질의응답 중심으로 변경
+5. 담당: 학생지원과 박지현 팀장
+">내용 복사</button>
+<a class="btn-sm" href="files/08_ot2026_report.txt" download="08_2026신입생OT_결과보고.txt">내려받기</a></div>
+<pre class="file-pre">2026 신입생 오리엔테이션 결과 보고 (실습용 가상 자료)
+
+1. 참석 인원: 신입생 932명 (대상 대비 95%)
+2. 집행 예산: 11,320,000원 (계획 대비 18만 원 절감)
+3. 만족도 조사 (응답 612명, 5점 만점)
+  - 전체 만족도 4.1
+  - 학사 제도 안내 3.6 (설명이 길고 자료가 부족했다는 의견 다수)
+  - 학과별 분반 모임 4.4
+4. 개선 사항
+  - 대강당 좌석이 부족해 일부 학생이 서서 참여함 → 내년에는 2회차 운영 검토
+  - 기념품(텀블러) 선호도가 낮음 → 에코백 등 대체 품목 검토
+  - 학사 제도 안내는 자료를 미리 배포하고 질의응답 중심으로 변경
+5. 담당: 학생지원과 박지현 팀장
+</pre></details></div>
+<div class="prompts"><p class="sub">프롬프트</p><div class="prompt"><div class="prompt-head"><span>여러 파일 요약</span>
+<button class="copy" data-copy="선택한 세 파일의 공통점과 차이를 정리해 줘. 계획과 결과가 달라진 부분은 따로 표시해 줘.">복사</button></div><pre>선택한 세 파일의 공통점과 차이를 정리해 줘. 계획과 결과가 달라진 부분은 따로 표시해 줘.</pre></div><div class="prompt"><div class="prompt-head"><span>지난 자료에서 정보 찾기</span>
+<button class="copy" data-copy="작년 신입생 오리엔테이션 자료에서 일정, 예산, 담당자, 개선 사항만 뽑아 표로 정리해 줘.">복사</button></div><pre>작년 신입생 오리엔테이션 자료에서 일정, 예산, 담당자, 개선 사항만 뽑아 표로 정리해 줘.</pre></div></div>
+<div class="tip"><b>확인할 점</b>결과에 나온 파일명을 눌러 원문을 확인합니다.</div>
+</article><article class="card practice"><div class="card-top"><span class="badge practice">실습 ②</span><h3>학사 안내문 초안과 다시 쓰기</h3></div>
+<p class="where"><b>어디서</b> Docs 사이드 패널</p>
+<div class="btn-row"><a class="btn" href="https://docs.new" target="_blank" rel="noopener">새 문서 만들기 ↗</a></div>
+<ol class="steps"><li>할 일 · 학사일정 파일을 Drive에 올리고 새 문서 열기</li><li>요청하기 · @학사일정 파일을 불러 안내문 초안 → 쉬운 버전 → 영문 버전</li><li>결과 확인 · 공식 명칭·날짜 표기 대조</li></ol>
+<div class="files"><p class="sub">실습 자료</p><details class="file"><summary><span class="fname">03_학사일정_2027-1학기.txt</span><span class="fdesc">실습 ② 안내문 초안의 근거 자료</span></summary>
+<div class="file-actions"><button class="copy" data-copy="2027학년도 1학기 학사일정 (실습용 가상 자료)
+
+- 2월 3일(수) ~ 2월 5일(금): 수강신청
+- 2월 22일(월) ~ 2월 26일(금): 1학기 등록금 납부
+- 3월 2일(화): 1학기 개강
+- 3월 3일(수) ~ 3월 9일(화): 수강 정정 기간 (온라인, 학생지원시스템)
+- 3월 10일(수) ~ 3월 12일(금): 수강 정정 결과 확인 및 이의 신청
+- 3월 22일(월) ~ 3월 26일(금): 수강 철회 기간
+- 4월 19일(월) ~ 4월 23일(금): 중간고사
+- 6월 14일(월) ~ 6월 18일(금): 기말고사
+
+※ 수강 정정 기간에는 학점 범위(최소 12학점 ~ 최대 19학점) 안에서만 변경 가능
+※ 정정 후 학점이 12학점 미만이 되면 학과 사무실 승인 필요
+※ 실습용 가상 자료로, 실제 부산대학교 학사일정과 다릅니다.
+">내용 복사</button>
+<a class="btn-sm" href="files/03_academic_calendar.txt" download="03_학사일정_2027-1학기.txt">내려받기</a></div>
+<pre class="file-pre">2027학년도 1학기 학사일정 (실습용 가상 자료)
+
+- 2월 3일(수) ~ 2월 5일(금): 수강신청
+- 2월 22일(월) ~ 2월 26일(금): 1학기 등록금 납부
+- 3월 2일(화): 1학기 개강
+- 3월 3일(수) ~ 3월 9일(화): 수강 정정 기간 (온라인, 학생지원시스템)
+- 3월 10일(수) ~ 3월 12일(금): 수강 정정 결과 확인 및 이의 신청
+- 3월 22일(월) ~ 3월 26일(금): 수강 철회 기간
+- 4월 19일(월) ~ 4월 23일(금): 중간고사
+- 6월 14일(월) ~ 6월 18일(금): 기말고사
+
+※ 수강 정정 기간에는 학점 범위(최소 12학점 ~ 최대 19학점) 안에서만 변경 가능
+※ 정정 후 학점이 12학점 미만이 되면 학과 사무실 승인 필요
+※ 실습용 가상 자료로, 실제 부산대학교 학사일정과 다릅니다.
+</pre></details><details class="file"><summary><span class="fname">04_수강정정_안내문_초안.txt</span><span class="fdesc">실습 ② 안내문 다시 쓰기</span></summary>
+<div class="file-actions"><button class="copy" data-copy="2027학년도 1학기 수강 정정 안내
+
+1. 수강 정정 기간: 2027. 3. 3.(수) 10:00 ~ 3. 9.(화) 17:00
+2. 신청 방법: 학생지원시스템 → 수업 → 수강신청 → 수강 정정 메뉴에서 신청
+3. 유의 사항
+  가. 수강 정정은 신청 학점 범위(12학점 이상 19학점 이하) 안에서만 가능함
+  나. 정정 결과 12학점 미만이 되는 경우 소속 학과 사무실의 사전 승인을 받아야 함
+  다. 폐강 교과목 수강생은 정정 기간 중 대체 교과목을 신청하여야 함
+  라. 정정 기간 종료 후에는 추가 변경이 불가하므로 기간 내 반드시 결과를 확인할 것
+4. 결과 확인 및 이의 신청: 2027. 3. 10.(수) ~ 3. 12.(금), 학생지원시스템에서 확인
+5. 문의: 학사지원팀 (051-000-0000)
+
+※ 실습용 가상 안내문입니다.
+">내용 복사</button>
+<a class="btn-sm" href="files/04_course_change_notice.txt" download="04_수강정정_안내문_초안.txt">내려받기</a></div>
+<pre class="file-pre">2027학년도 1학기 수강 정정 안내
+
+1. 수강 정정 기간: 2027. 3. 3.(수) 10:00 ~ 3. 9.(화) 17:00
+2. 신청 방법: 학생지원시스템 → 수업 → 수강신청 → 수강 정정 메뉴에서 신청
+3. 유의 사항
+  가. 수강 정정은 신청 학점 범위(12학점 이상 19학점 이하) 안에서만 가능함
+  나. 정정 결과 12학점 미만이 되는 경우 소속 학과 사무실의 사전 승인을 받아야 함
+  다. 폐강 교과목 수강생은 정정 기간 중 대체 교과목을 신청하여야 함
+  라. 정정 기간 종료 후에는 추가 변경이 불가하므로 기간 내 반드시 결과를 확인할 것
+4. 결과 확인 및 이의 신청: 2027. 3. 10.(수) ~ 3. 12.(금), 학생지원시스템에서 확인
+5. 문의: 학사지원팀 (051-000-0000)
+
+※ 실습용 가상 안내문입니다.
+</pre></details></div>
+<div class="prompts"><p class="sub">프롬프트</p><div class="prompt"><div class="prompt-head"><span>초안 만들기</span>
+<button class="copy" data-copy="@학사일정 파일을 참고해서 학생 대상 수강 정정 안내문 초안을 써 줘. 기간, 신청 방법, 유의 사항, 결과 확인, 문의처 순서로 쓰고, 학사일정 파일에 없는 내용은 [확인 필요]로 표시해 줘.">복사</button></div><pre>@학사일정 파일을 참고해서 학생 대상 수강 정정 안내문 초안을 써 줘. 기간, 신청 방법, 유의 사항, 결과 확인, 문의처 순서로 쓰고, 학사일정 파일에 없는 내용은 [확인 필요]로 표시해 줘.</pre></div><div class="prompt"><div class="prompt-head"><span>쉬운 버전</span>
+<button class="copy" data-copy="이 안내문을 1학년 학생이 읽기 쉬운 버전으로 다시 써 줘. 어려운 행정 용어는 풀어 쓰고, 꼭 해야 할 일은 맨 위에 체크리스트로 정리해 줘.">복사</button></div><pre>이 안내문을 1학년 학생이 읽기 쉬운 버전으로 다시 써 줘. 어려운 행정 용어는 풀어 쓰고, 꼭 해야 할 일은 맨 위에 체크리스트로 정리해 줘.</pre></div><div class="prompt"><div class="prompt-head"><span>영문 버전</span>
+<button class="copy" data-copy="이 안내문을 외국인 유학생용 영문 안내문으로 번역해 줘. 날짜는 영문 표기로 바꾸고, 학교 시스템 이름은 원문 한국어 이름을 괄호로 함께 적어 줘.">복사</button></div><pre>이 안내문을 외국인 유학생용 영문 안내문으로 번역해 줘. 날짜는 영문 표기로 바꾸고, 학교 시스템 이름은 원문 한국어 이름을 괄호로 함께 적어 줘.</pre></div><div class="prompt"><div class="prompt-head"><span>더 해 보기</span>
+<button class="copy" data-copy="이 안내문을 카카오톡 공지용 3줄 요약으로 만들어 줘.">복사</button></div><pre>이 안내문을 카카오톡 공지용 3줄 요약으로 만들어 줘.</pre></div></div>
+<div class="tip"><b>확인할 점</b>안내문 원본(04번 파일)으로 바로 다시 쓰기 실습을 해도 됩니다. 학과명·제도명은 학교 공식 영문 표기로 확인합니다.</div>
+</article><article class="card demo"><div class="card-top"><span class="badge demo">시연</span><h3>Sheets 명단 정리와 집계</h3></div>
+<p class="where"><b>어디서</b> Sheets 사이드 패널</p>
+<div class="btn-row"><a class="btn" href="https://sheets.new" target="_blank" rel="noopener">새 시트 만들기 ↗</a></div>
+<ol class="steps"><li>새 시트 → 파일 → 가져오기 → 업로드에서 CSV 선택</li><li>오른쪽 위 Gemini 버튼</li><li>프롬프트 붙여 넣기</li></ol>
+<div class="files"><p class="sub">실습 자료</p><details class="file"><summary><span class="fname">05_행사신청자_명단.csv</span><span class="fdesc">Sheets 명단 정리·집계 (중복 3건 포함)</span></summary>
+<div class="file-actions"><button class="copy" data-copy="신청일시,이름,학과,학년,연락처,이메일,참가 세션
+2027-01-09 13:28,정서윤,국어국문학과,1,010-0000-1004,student05@example.com,2부(오후)
+2027-01-11 15:42,조예준,국어국문학과,4,010-0000-1006,student07@example.com,1부(오전)
+2027-01-12 09:52,안준서,화학과,4,010-0000-1016,student17@example.com,2부(오후)
+2027-01-11 09:48,손지훈,컴퓨터공학과,3,010-0000-1024,student25@example.com,1부(오전)
+2027-01-09 14:31,신하은,국어국문학과,2,010-0000-1013,student14@example.com,2부(오후)
+2027-01-07 12:17,오지안,간호학과,2,010-0000-1011,student12@example.com,1부(오전)
+2027-01-08 12:21,최하준,사회학과,1,010-0000-1003,student04@example.com,1부(오전)
+2027-01-06 12:13,홍지민,화학과,2,010-0000-1019,student20@example.com,1부(오전)
+2027-01-07 13:20,전서진,사회학과,3,010-0000-1020,student21@example.com,2부(오후)
+2027-01-10 16:41,양하린,사회학과,4,010-0000-1023,student24@example.com,1부(오전)
+2027-01-12 16:49,윤지호,컴퓨터공학과,1,010-0000-1007,student08@example.com,1부(오전)
+2027-01-05 09:00,김서연,기계공학부,2,010-0000-1000,student01@example.com,2부(오후)
+2027-01-10 14:35,강민서,간호학과,1,010-0000-1005,student06@example.com,1부(오전)
+2027-01-06 11:10,한유진,사회학과,2,010-0000-1010,student11@example.com,2부(오후)
+2027-01-13 10:59,송다인,간호학과,4,010-0000-1017,student18@example.com,2부(오후)
+2027-01-08 13:24,서건우,사회학과,3,010-0000-1012,student13@example.com,1부(오전)
+2027-01-14 14:57,홍지민,화학과,2,010-0000-1019,student20@example.com,1부(오전)
+2027-01-14 13:09,최하준,사회학과,1,010-0000-1003,student04@example.com,1부(오전)
+2027-01-05 10:03,임시우,국어국문학과,2,010-0000-1009,student10@example.com,1부(오전)
+2027-01-06 10:07,이도윤,화학과,1,010-0000-1001,student02@example.com,1부(오전)
+2027-01-14 11:33,오지안,간호학과,2,010-0000-1011,student12@example.com,1부(오전)
+2027-01-08 14:27,고윤서,기계공학부,4,010-0000-1021,student22@example.com,2부(오후)
+2027-01-09 15:34,문태윤,사회학과,1,010-0000-1022,student23@example.com,1부(오전)
+2027-01-11 16:45,황채원,사회학과,2,010-0000-1015,student16@example.com,2부(오후)
+2027-01-13 09:56,장수아,화학과,1,010-0000-1008,student09@example.com,2부(오후)
+2027-01-05 12:09,허나윤,기계공학부,3,010-0000-1027,student28@example.com,2부(오후)
+2027-01-13 11:02,백현우,화학과,1,010-0000-1026,student27@example.com,2부(오후)
+2027-01-07 11:14,박지우,컴퓨터공학과,1,010-0000-1002,student03@example.com,2부(오후)
+2027-01-10 15:38,권도현,국어국문학과,1,010-0000-1014,student15@example.com,1부(오전)
+2027-01-12 10:55,배소율,간호학과,4,010-0000-1025,student26@example.com,1부(오전)
+2027-01-05 11:06,류은우,기계공학부,2,010-0000-1018,student19@example.com,1부(오전)
+">내용 복사</button>
+<a class="btn-sm" href="files/05_event_applicants.csv" download="05_행사신청자_명단.csv">내려받기</a></div>
+<pre class="file-pre">신청일시,이름,학과,학년,연락처,이메일,참가 세션
+2027-01-09 13:28,정서윤,국어국문학과,1,010-0000-1004,student05@example.com,2부(오후)
+2027-01-11 15:42,조예준,국어국문학과,4,010-0000-1006,student07@example.com,1부(오전)
+2027-01-12 09:52,안준서,화학과,4,010-0000-1016,student17@example.com,2부(오후)
+2027-01-11 09:48,손지훈,컴퓨터공학과,3,010-0000-1024,student25@example.com,1부(오전)
+2027-01-09 14:31,신하은,국어국문학과,2,010-0000-1013,student14@example.com,2부(오후)
+2027-01-07 12:17,오지안,간호학과,2,010-0000-1011,student12@example.com,1부(오전)
+2027-01-08 12:21,최하준,사회학과,1,010-0000-1003,student04@example.com,1부(오전)
+2027-01-06 12:13,홍지민,화학과,2,010-0000-1019,student20@example.com,1부(오전)
+2027-01-07 13:20,전서진,사회학과,3,010-0000-1020,student21@example.com,2부(오후)
+2027-01-10 16:41,양하린,사회학과,4,010-0000-1023,student24@example.com,1부(오전)
+2027-01-12 16:49,윤지호,컴퓨터공학과,1,010-0000-1007,student08@example.com,1부(오전)
+2027-01-05 09:00,김서연,기계공학부,2,010-0000-1000,student01@example.com,2부(오후)
+2027-01-10 14:35,강민서,간호학과,1,010-0000-1005,student06@example.com,1부(오전)
+2027-01-06 11:10,한유진,사회학과,2,010-0000-1010,student11@example.com,2부(오후)
+2027-01-13 10:59,송다인,간호학과,4,010-0000-1017,student18@example.com,2부(오후)
+2027-01-08 13:24,서건우,사회학과,3,010-0000-1012,student13@example.com,1부(오전)
+2027-01-14 14:57,홍지민,화학과,2,010-0000-1019,student20@example.com,1부(오전)
+2027-01-14 13:09,최하준,사회학과,1,010-0000-1003,student04@example.com,1부(오전)
+2027-01-05 10:03,임시우,국어국문학과,2,010-0000-1009,student10@example.com,1부(오전)
+2027-01-06 10:07,이도윤,화학과,1,010-0000-1001,student02@example.com,1부(오전)
+2027-01-14 11:33,오지안,간호학과,2,010-0000-1011,student12@example.com,1부(오전)
+2027-01-08 14:27,고윤서,기계공학부,4,010-0000-1021,student22@example.com,2부(오후)
+2027-01-09 15:34,문태윤,사회학과,1,010-0000-1022,student23@example.com,1부(오전)
+2027-01-11 16:45,황채원,사회학과,2,010-0000-1015,student16@example.com,2부(오후)
+2027-01-13 09:56,장수아,화학과,1,010-0000-1008,student09@example.com,2부(오후)
+2027-01-05 12:09,허나윤,기계공학부,3,010-0000-1027,student28@example.com,2부(오후)
+2027-01-13 11:02,백현우,화학과,1,010-0000-1026,student27@example.com,2부(오후)
+2027-01-07 11:14,박지우,컴퓨터공학과,1,010-0000-1002,student03@example.com,2부(오후)
+2027-01-10 15:38,권도현,국어국문학과,1,010-0000-1014,student15@example.com,1부(오전)
+2027-01-12 10:55,배소율,간호학과,4,010-0000-1025,student26@example.com,1부(오전)
+2027-01-05 11:06,류은우,기계공학부,2,010-0000-1018,student19@example.com,1부(오전)
+</pre></details></div>
+<div class="prompts"><p class="sub">프롬프트</p><div class="prompt"><div class="prompt-head"><span>명단 정리</span>
+<button class="copy" data-copy="이 명단을 학과별로 정렬하고, 이름과 연락처가 같은 중복 신청자를 찾아 표시해 줘.">복사</button></div><pre>이 명단을 학과별로 정렬하고, 이름과 연락처가 같은 중복 신청자를 찾아 표시해 줘.</pre></div><div class="prompt"><div class="prompt-head"><span>집계</span>
+<button class="copy" data-copy="학과별, 참가 세션별 신청 인원 집계표를 새 표로 만들어 줘.">복사</button></div><pre>학과별, 참가 세션별 신청 인원 집계표를 새 표로 만들어 줘.</pre></div><div class="prompt"><div class="prompt-head"><span>수식 도움</span>
+<button class="copy" data-copy="이메일 열에서 중복을 찾는 수식을 알려 주고, 수식이 어떻게 동작하는지 한 줄로 설명해 줘.">복사</button></div><pre>이메일 열에서 중복을 찾는 수식을 알려 주고, 수식이 어떻게 동작하는지 한 줄로 설명해 줘.</pre></div></div>
+<div class="tip"><b>확인할 점</b>원본 시트는 사본으로 작업하고, 수식 결과는 몇 개를 손으로 검산합니다.</div>
+</article><article class="card demo"><div class="card-top"><span class="badge demo">시연</span><h3>Slides 문서로 슬라이드 초안</h3></div>
+<p class="where"><b>어디서</b> Slides 사이드 패널</p>
+<div class="btn-row"><a class="btn" href="https://slides.new" target="_blank" rel="noopener">새 프레젠테이션 ↗</a></div>
+<ol class="steps"><li>설명회 안내문을 Drive에 올리기</li><li>새 프레젠테이션 → Gemini 버튼</li><li>프롬프트 입력 → 스타일 질문에 답하고 계획 승인 → 필요하면 이미지 추가</li></ol>
+<div class="files"><p class="sub">실습 자료</p><details class="file"><summary><span class="fname">11_교환학생_설명회_안내문.txt</span><span class="fdesc">Slides 슬라이드 초안</span></summary>
+<div class="file-actions"><button class="copy" data-copy="2027-2학기 교환학생 프로그램 설명회 안내 (실습용 가상 자료)
+
+1. 일시: 2027. 3. 18.(목) 15:00 ~ 16:30
+2. 장소: 국제관 2층 세미나실 (온라인 동시 중계)
+3. 대상: 2027-2학기 교환학생 파견을 희망하는 학부 재학생
+4. 내용
+  - 파견 가능 대학 소개 (12개국 38개 대학)
+  - 지원 자격: 2개 학기 이상 이수, 평점평균 3.0 이상, 공인 어학 성적
+  - 선발 일정: 서류 접수 4월 1일 ~ 4월 9일, 면접 4월 20일, 결과 발표 4월 30일
+  - 장학 지원: 항공료 일부 지원, 파견 기간 중 등록금은 본교에 납부
+  - 선배 파견 학생 경험 나눔 (3명)
+5. 신청: 국제교류팀 홈페이지 사전 신청 (당일 현장 참석 가능)
+6. 문의: 국제교류팀 (051-000-0000)
+">내용 복사</button>
+<a class="btn-sm" href="files/11_exchange_info_session.txt" download="11_교환학생_설명회_안내문.txt">내려받기</a></div>
+<pre class="file-pre">2027-2학기 교환학생 프로그램 설명회 안내 (실습용 가상 자료)
+
+1. 일시: 2027. 3. 18.(목) 15:00 ~ 16:30
+2. 장소: 국제관 2층 세미나실 (온라인 동시 중계)
+3. 대상: 2027-2학기 교환학생 파견을 희망하는 학부 재학생
+4. 내용
+  - 파견 가능 대학 소개 (12개국 38개 대학)
+  - 지원 자격: 2개 학기 이상 이수, 평점평균 3.0 이상, 공인 어학 성적
+  - 선발 일정: 서류 접수 4월 1일 ~ 4월 9일, 면접 4월 20일, 결과 발표 4월 30일
+  - 장학 지원: 항공료 일부 지원, 파견 기간 중 등록금은 본교에 납부
+  - 선배 파견 학생 경험 나눔 (3명)
+5. 신청: 국제교류팀 홈페이지 사전 신청 (당일 현장 참석 가능)
+6. 문의: 국제교류팀 (051-000-0000)
+</pre></details></div>
+<div class="prompts"><p class="sub">프롬프트</p><div class="prompt"><div class="prompt-head"><span>기본</span>
+<button class="copy" data-copy="@교환학생 설명회 안내문으로 학생 대상 5장짜리 설명회 슬라이드 초안을 만들어 줘. 1장 표지, 2장 프로그램 소개, 3장 지원 자격, 4장 선발 일정, 5장 신청 방법과 문의처로 구성해 줘.">복사</button></div><pre>@교환학생 설명회 안내문으로 학생 대상 5장짜리 설명회 슬라이드 초안을 만들어 줘. 1장 표지, 2장 프로그램 소개, 3장 지원 자격, 4장 선발 일정, 5장 신청 방법과 문의처로 구성해 줘.</pre></div></div>
+<div class="tip"><b>확인할 점</b>생성 이미지는 행사 성격에 맞는지 확인하고, 학교 로고는 공식 파일을 씁니다.</div>
+</article><article class="card practice"><div class="card-top"><span class="badge practice">실습 ③</span><h3>메일 하나로 업무 트래커 만들기</h3></div>
+<p class="where"><b>어디서</b> Gmail 사이드 패널</p>
+<div class="btn-row"><a class="btn" href="https://mail.google.com" target="_blank" rel="noopener">Gmail 열기 ↗</a><button class="btn mail" data-subject="[2027 신입생 오리엔테이션] 준비 업무 정리" data-file="02_ot_prep_mail_thread.txt">✉ Gmail로 나에게 보내기</button></div>
+<ol class="steps"><li>할 일 · 행사 준비 메일 열기 (앞에서 보낸 메일 그대로 사용)</li><li>요청하기 · 담당자·마감일·상태 열로 트래커 시트 요청</li><li>결과 확인 · 새 시트를 열어 빠진 항목 보완</li></ol>
+<div class="files"><p class="sub">실습 자료</p><details class="file"><summary><span class="fname">02_신입생OT_준비_메일스레드.txt</span><span class="fdesc">Gmail 스레드 요약 · 실습 ③ 트래커</span></summary>
+<div class="file-actions"><button class="copy" data-copy="제목: [2027 신입생 오리엔테이션] 준비 업무 정리
+
+──────── 메일 1 ────────
+보낸 사람: 박지현 팀장
+받는 사람: OT 준비팀
+
+안녕하세요, 팀장 박지현입니다.
+2027 신입생 오리엔테이션 준비 업무를 아래와 같이 나눕니다.
+
+- 행사장(대강당) 대관 확정: 이서준 주무관, 1월 10일까지
+- 학과별 참석 인원 취합: 최유나 조교, 1월 17일까지
+- 기념품 견적 3곳 비교: 정하은 주무관, 1월 15일까지
+- 안내 책자 원고 취합: 이서준 주무관, 1월 24일까지
+
+예산은 지난해와 같은 수준(약 1,200만 원)으로 잡아 주세요.
+행사 날짜는 2월 20일(금)로 잠정 결정했습니다.
+
+──────── 메일 2 ────────
+보낸 사람: 정하은 주무관
+받는 사람: OT 준비팀
+
+기념품 견적은 업체 2곳까지 받았고, 나머지 1곳은 1월 16일에 받을 예정이라
+마감을 하루 늦춰도 될지 여쭙니다.
+그리고 올해는 텀블러 대신 에코백으로 바꾸자는 의견이 있었는데 결정이 필요합니다.
+
+──────── 메일 3 ────────
+보낸 사람: 최유나 조교
+받는 사람: OT 준비팀
+
+학과별 인원은 현재 14개 학과 중 9개 학과가 회신했습니다.
+나머지 5개 학과는 1월 15일에 한 번 더 요청하겠습니다.
+그런데 대강당 좌석이 1,000석인데, 지금 추세면 1,100명이 넘을 수 있어서
+2회차 운영을 검토해야 할 것 같습니다.
+
+──────── 메일 4 ────────
+보낸 사람: 박지현 팀장
+받는 사람: OT 준비팀
+
+기념품 마감은 1월 16일로 연장합니다. 에코백 여부는 다음 주 회의에서 정하겠습니다.
+2회차 운영은 인원 취합이 끝나면 다시 판단하겠습니다.
+이서준 주무관님은 대강당 오후 시간대도 함께 가예약해 주세요.
+
+※ 실습용 가상 메일입니다.
+">내용 복사</button>
+<a class="btn-sm" href="files/02_ot_prep_mail_thread.txt" download="02_신입생OT_준비_메일스레드.txt">내려받기</a></div>
+<pre class="file-pre">제목: [2027 신입생 오리엔테이션] 준비 업무 정리
+
+──────── 메일 1 ────────
+보낸 사람: 박지현 팀장
+받는 사람: OT 준비팀
+
+안녕하세요, 팀장 박지현입니다.
+2027 신입생 오리엔테이션 준비 업무를 아래와 같이 나눕니다.
+
+- 행사장(대강당) 대관 확정: 이서준 주무관, 1월 10일까지
+- 학과별 참석 인원 취합: 최유나 조교, 1월 17일까지
+- 기념품 견적 3곳 비교: 정하은 주무관, 1월 15일까지
+- 안내 책자 원고 취합: 이서준 주무관, 1월 24일까지
+
+예산은 지난해와 같은 수준(약 1,200만 원)으로 잡아 주세요.
+행사 날짜는 2월 20일(금)로 잠정 결정했습니다.
+
+──────── 메일 2 ────────
+보낸 사람: 정하은 주무관
+받는 사람: OT 준비팀
+
+기념품 견적은 업체 2곳까지 받았고, 나머지 1곳은 1월 16일에 받을 예정이라
+마감을 하루 늦춰도 될지 여쭙니다.
+그리고 올해는 텀블러 대신 에코백으로 바꾸자는 의견이 있었는데 결정이 필요합니다.
+
+──────── 메일 3 ────────
+보낸 사람: 최유나 조교
+받는 사람: OT 준비팀
+
+학과별 인원은 현재 14개 학과 중 9개 학과가 회신했습니다.
+나머지 5개 학과는 1월 15일에 한 번 더 요청하겠습니다.
+그런데 대강당 좌석이 1,000석인데, 지금 추세면 1,100명이 넘을 수 있어서
+2회차 운영을 검토해야 할 것 같습니다.
+
+──────── 메일 4 ────────
+보낸 사람: 박지현 팀장
+받는 사람: OT 준비팀
+
+기념품 마감은 1월 16일로 연장합니다. 에코백 여부는 다음 주 회의에서 정하겠습니다.
+2회차 운영은 인원 취합이 끝나면 다시 판단하겠습니다.
+이서준 주무관님은 대강당 오후 시간대도 함께 가예약해 주세요.
+
+※ 실습용 가상 메일입니다.
+</pre></details></div>
+<div class="prompts"><p class="sub">프롬프트</p><div class="prompt"><div class="prompt-head"><span>기본</span>
+<button class="copy" data-copy="이 메일 내용으로 할 일 트래커를 새 스프레드시트로 만들어 줘. 열은 할 일, 담당자, 마감일, 상태, 비고로 하고, 아직 결정되지 않은 사항은 상태를 &#x27;결정 필요&#x27;로 적어 줘.">복사</button></div><pre>이 메일 내용으로 할 일 트래커를 새 스프레드시트로 만들어 줘. 열은 할 일, 담당자, 마감일, 상태, 비고로 하고, 아직 결정되지 않은 사항은 상태를 &#x27;결정 필요&#x27;로 적어 줘.</pre></div></div>
+<div class="tip"><b>확인할 점</b>담당자와 마감일 열이 메일 내용과 맞게 채워졌는지 확인합니다.</div>
+</article><article class="card demo"><div class="card-top"><span class="badge demo">시연</span><h3>앱 간 생성 · 문서로 슬라이드 만들기</h3></div>
+<p class="where"><b>어디서</b> Docs 사이드 패널</p>
+<div class="btn-row"><a class="btn" href="https://docs.google.com" target="_blank" rel="noopener">Docs 열기 ↗</a></div>
+<ol class="steps"><li>계획서 문서 열기</li><li>Gemini 버튼 → 기존 발표자료를 @로 지정</li><li>프롬프트 입력</li></ol>
+<div class="prompts"><p class="sub">프롬프트</p><div class="prompt"><div class="prompt-head"><span>기본</span>
+<button class="copy" data-copy="이 계획서를 @기존 발표자료 스타일로 보고용 슬라이드로 만들어 줘. 핵심 일정과 예산은 표로 넣어 줘.">복사</button></div><pre>이 계획서를 @기존 발표자료 스타일로 보고용 슬라이드로 만들어 줘. 핵심 일정과 예산은 표로 넣어 줘.</pre></div></div>
+<div class="tip"><b>확인할 점</b>기존 발표자료를 @로 지정하면 그 스타일을 참고합니다.</div>
+</article></div></section>
+<section id="notebook" class="part">
+<div class="part-head"><span class="tag">규정 선배</span><h2>Part 2 · Notebook</h2><p class="lead">내가 올린 자료 안에서만 답하고, 문장마다 인용 번호를 답니다. 규정·매뉴얼·지침처럼 근거가 중요한 업무에 씁니다.</p></div>
+<div class="cards"><article class="card practice"><div class="card-top"><span class="badge practice">실습 ④</span><h3>우리 부서 매뉴얼 노트북</h3></div>
+<p class="where"><b>어디서</b> Gemini Notebook (구 NotebookLM) 또는 Gemini 앱 왼쪽 메뉴의 노트북</p>
+<div class="btn-row"><a class="btn" href="https://notebooklm.google.com" target="_blank" rel="noopener">Gemini Notebook 열기 ↗</a><a class="btn" href="https://gemini.google.com" target="_blank" rel="noopener">Gemini 앱 열기 ↗</a></div>
+<ol class="steps"><li>할 일 · 새 노트북 → 매뉴얼 2개를 소스로 추가 (파일 업로드 또는 텍스트 붙여 넣기)</li><li>질문하기 · 자주 받는 질문 3개 입력</li><li>결과 확인 · 답변 속 인용 번호를 눌러 근거 위치 확인</li></ol>
+<div class="files"><p class="sub">실습 자료</p><details class="file"><summary><span class="fname">09_매뉴얼_장학업무.md</span><span class="fdesc">실습 ④ 매뉴얼 노트북 소스</span></summary>
+<div class="file-actions"><button class="copy" data-copy="# 장학 업무 처리 매뉴얼 (실습용 가상 자료)
+
+## 제1조 (목적)
+이 매뉴얼은 교내 장학금 신청·선발·지급 업무를 일관되게 처리하기 위하여 필요한 사항을 정한다.
+
+## 제2조 (장학금 종류)
+1. 성적우수장학금: 직전 학기 평점평균 3.8 이상, 15학점 이상 이수자
+2. 생활지원장학금: 소득 분위 4구간 이하 재학생
+3. 근로장학금: 교내 부서 근로 학생, 시간당 지급
+4. 학과추천장학금: 학과 자체 기준에 따라 추천된 학생
+
+## 제3조 (신청 자격 공통 요건)
+1. 신청 학기에 등록을 마친 재학생이어야 한다.
+2. 휴학생은 장학금을 신청할 수 없다. 단, 복학 예정자는 복학 신청을 마친 경우 신청할 수 있다.
+3. 직전 학기 학사경고를 받은 학생은 성적우수장학금을 받을 수 없다.
+
+## 제4조 (중복 수혜)
+1. 성적우수장학금과 학과추천장학금은 중복하여 받을 수 없으며, 금액이 큰 장학금을 우선 지급한다.
+2. 근로장학금은 다른 장학금과 중복하여 받을 수 있다.
+3. 교외 장학금과의 중복은 등록금 범위 안에서만 허용한다.
+
+## 제5조 (신청 기간과 방법)
+1. 신청 기간: 매 학기 개강 전 3주간
+2. 신청 방법: 학생지원시스템 → 장학 → 장학금 신청
+3. 제출 서류: 장학금 신청서, 개인정보 수집·이용 동의서 (생활지원장학금은 소득 확인 서류 추가)
+
+## 제6조 (지급)
+1. 등록금 감면 방식으로 지급하는 것을 원칙으로 한다.
+2. 등록금 납부 후 선발된 경우 본인 명의 계좌로 환급한다. 환급은 선발 확정 후 2주 이내에 처리한다.
+
+## 제7조 (환수)
+1. 지급 학기 중 자퇴·제적된 경우 장학금 전액을 환수한다.
+2. 지급 학기 중 휴학한 경우 해당 학기 장학금은 다음 복학 학기로 이월한다.
+
+## 제8조 (자주 받는 문의 처리 기준)
+1. 신청 기간이 지난 경우: 추가 신청은 받지 않으며, 다음 학기 신청을 안내한다.
+2. 선발 결과 문의: 결과는 학생지원시스템에서만 공개하며, 전화로 개별 결과를 알리지 않는다.
+3. 소득 분위 이의 신청: 한국장학재단 소득 산정 결과를 따르며, 이의 신청은 재단에 직접 하도록 안내한다.
+">내용 복사</button>
+<a class="btn-sm" href="files/09_manual_scholarship.md" download="09_매뉴얼_장학업무.md">내려받기</a></div>
+<pre class="file-pre"># 장학 업무 처리 매뉴얼 (실습용 가상 자료)
+
+## 제1조 (목적)
+이 매뉴얼은 교내 장학금 신청·선발·지급 업무를 일관되게 처리하기 위하여 필요한 사항을 정한다.
+
+## 제2조 (장학금 종류)
+1. 성적우수장학금: 직전 학기 평점평균 3.8 이상, 15학점 이상 이수자
+2. 생활지원장학금: 소득 분위 4구간 이하 재학생
+3. 근로장학금: 교내 부서 근로 학생, 시간당 지급
+4. 학과추천장학금: 학과 자체 기준에 따라 추천된 학생
+
+## 제3조 (신청 자격 공통 요건)
+1. 신청 학기에 등록을 마친 재학생이어야 한다.
+2. 휴학생은 장학금을 신청할 수 없다. 단, 복학 예정자는 복학 신청을 마친 경우 신청할 수 있다.
+3. 직전 학기 학사경고를 받은 학생은 성적우수장학금을 받을 수 없다.
+
+## 제4조 (중복 수혜)
+1. 성적우수장학금과 학과추천장학금은 중복하여 받을 수 없으며, 금액이 큰 장학금을 우선 지급한다.
+2. 근로장학금은 다른 장학금과 중복하여 받을 수 있다.
+3. 교외 장학금과의 중복은 등록금 범위 안에서만 허용한다.
+
+## 제5조 (신청 기간과 방법)
+1. 신청 기간: 매 학기 개강 전 3주간
+2. 신청 방법: 학생지원시스템 → 장학 → 장학금 신청
+3. 제출 서류: 장학금 신청서, 개인정보 수집·이용 동의서 (생활지원장학금은 소득 확인 서류 추가)
+
+## 제6조 (지급)
+1. 등록금 감면 방식으로 지급하는 것을 원칙으로 한다.
+2. 등록금 납부 후 선발된 경우 본인 명의 계좌로 환급한다. 환급은 선발 확정 후 2주 이내에 처리한다.
+
+## 제7조 (환수)
+1. 지급 학기 중 자퇴·제적된 경우 장학금 전액을 환수한다.
+2. 지급 학기 중 휴학한 경우 해당 학기 장학금은 다음 복학 학기로 이월한다.
+
+## 제8조 (자주 받는 문의 처리 기준)
+1. 신청 기간이 지난 경우: 추가 신청은 받지 않으며, 다음 학기 신청을 안내한다.
+2. 선발 결과 문의: 결과는 학생지원시스템에서만 공개하며, 전화로 개별 결과를 알리지 않는다.
+3. 소득 분위 이의 신청: 한국장학재단 소득 산정 결과를 따르며, 이의 신청은 재단에 직접 하도록 안내한다.
+</pre></details><details class="file"><summary><span class="fname">10_매뉴얼_증명서발급.md</span><span class="fdesc">실습 ④ 매뉴얼 노트북 소스</span></summary>
+<div class="file-actions"><button class="copy" data-copy="# 증명서 발급 업무 안내 (실습용 가상 자료)
+
+## 1. 발급 가능한 증명서
+- 재학증명서, 휴학증명서, 졸업(예정)증명서, 성적증명서, 학적부(본인 요청 시)
+- 영문 증명서는 재학·졸업·성적증명서만 발급한다.
+
+## 2. 발급 방법
+1. 인터넷 발급: 학교 홈페이지 → 증명서 발급 → 본인 인증 후 출력 (24시간)
+2. 무인 발급기: 학생회관 1층, 도서관 1층 (평일 09:00 ~ 18:00)
+3. 방문 발급: 학사지원팀 창구 (평일 09:00 ~ 17:30, 점심시간 12:00 ~ 13:00 제외)
+4. 우편 발급: 신청서와 수수료를 보내면 3일 이내 발송
+
+## 3. 수수료
+- 재학생·휴학생: 인터넷·무인 발급기 무료, 방문 발급 1부당 500원
+- 졸업생: 인터넷 1부당 1,000원, 방문 1부당 1,000원
+- 영문 증명서: 1부당 1,000원 (재학생 포함)
+- 우편 발급: 증명서 수수료 + 등기 우편 요금
+
+## 4. 대리 발급
+- 대리인은 위임장, 위임자 신분증 사본, 대리인 신분증을 지참하여 방문 발급만 가능하다.
+- 성적증명서와 학적부는 대리 발급하지 않는다.
+
+## 5. 자주 받는 문의
+- 졸업예정증명서는 마지막 학기 등록을 마친 학생만 발급할 수 있다.
+- 성적증명서에 F 학점이 표시되는지 묻는 경우: 재수강으로 대체된 과목은 표시되지 않는다.
+- 공휴일에는 인터넷 발급만 가능하다.
+">내용 복사</button>
+<a class="btn-sm" href="files/10_manual_certificates.md" download="10_매뉴얼_증명서발급.md">내려받기</a></div>
+<pre class="file-pre"># 증명서 발급 업무 안내 (실습용 가상 자료)
+
+## 1. 발급 가능한 증명서
+- 재학증명서, 휴학증명서, 졸업(예정)증명서, 성적증명서, 학적부(본인 요청 시)
+- 영문 증명서는 재학·졸업·성적증명서만 발급한다.
+
+## 2. 발급 방법
+1. 인터넷 발급: 학교 홈페이지 → 증명서 발급 → 본인 인증 후 출력 (24시간)
+2. 무인 발급기: 학생회관 1층, 도서관 1층 (평일 09:00 ~ 18:00)
+3. 방문 발급: 학사지원팀 창구 (평일 09:00 ~ 17:30, 점심시간 12:00 ~ 13:00 제외)
+4. 우편 발급: 신청서와 수수료를 보내면 3일 이내 발송
+
+## 3. 수수료
+- 재학생·휴학생: 인터넷·무인 발급기 무료, 방문 발급 1부당 500원
+- 졸업생: 인터넷 1부당 1,000원, 방문 1부당 1,000원
+- 영문 증명서: 1부당 1,000원 (재학생 포함)
+- 우편 발급: 증명서 수수료 + 등기 우편 요금
+
+## 4. 대리 발급
+- 대리인은 위임장, 위임자 신분증 사본, 대리인 신분증을 지참하여 방문 발급만 가능하다.
+- 성적증명서와 학적부는 대리 발급하지 않는다.
+
+## 5. 자주 받는 문의
+- 졸업예정증명서는 마지막 학기 등록을 마친 학생만 발급할 수 있다.
+- 성적증명서에 F 학점이 표시되는지 묻는 경우: 재수강으로 대체된 과목은 표시되지 않는다.
+- 공휴일에는 인터넷 발급만 가능하다.
+</pre></details></div>
+<div class="prompts"><p class="sub">프롬프트</p><div class="prompt"><div class="prompt-head"><span>질문 1</span>
+<button class="copy" data-copy="휴학 중인 학생도 장학금을 신청할 수 있나요?">복사</button></div><pre>휴학 중인 학생도 장학금을 신청할 수 있나요?</pre></div><div class="prompt"><div class="prompt-head"><span>질문 2</span>
+<button class="copy" data-copy="성적우수장학금과 학과추천장학금을 같이 받을 수 있나요?">복사</button></div><pre>성적우수장학금과 학과추천장학금을 같이 받을 수 있나요?</pre></div><div class="prompt"><div class="prompt-head"><span>질문 3</span>
+<button class="copy" data-copy="졸업생이 영문 성적증명서를 방문해서 2부 발급받으면 수수료가 얼마인가요?">복사</button></div><pre>졸업생이 영문 성적증명서를 방문해서 2부 발급받으면 수수료가 얼마인가요?</pre></div><div class="prompt"><div class="prompt-head"><span>함정 질문</span>
+<button class="copy" data-copy="장학금 선발 결과를 전화로 알려 줄 수 있나요? 근거 조항도 같이 알려 줘.">복사</button></div><pre>장학금 선발 결과를 전화로 알려 줄 수 있나요? 근거 조항도 같이 알려 줘.</pre></div></div>
+<div class="tip"><b>확인할 점</b>번호가 없는 문장은 근거를 따로 확인하고, 중요한 답은 원문까지 확인합니다. 노트북 이름은 &quot;장학 업무 매뉴얼&quot;처럼 업무 단위로 짓습니다.</div>
+</article><article class="card demo"><div class="card-top"><span class="badge demo">시연</span><h3>FAQ와 온보딩 자료 만들기</h3></div>
+<p class="where"><b>어디서</b> 노트북 스튜디오 → 보고서</p>
+<div class="btn-row"><a class="btn" href="https://notebooklm.google.com" target="_blank" rel="noopener">Gemini Notebook 열기 ↗</a></div>
+<ol class="steps"><li>스튜디오의 보고서에서 FAQ 또는 학습 가이드 선택</li><li>아래 프롬프트로 맞춤 보고서 요청</li><li>담당자가 검토한 뒤 배포</li></ol>
+<div class="prompts"><p class="sub">프롬프트</p><div class="prompt"><div class="prompt-head"><span>민원 대응 FAQ</span>
+<button class="copy" data-copy="소스의 내용으로 학생 문의 대응 FAQ를 만들어 줘. 질문 10개, 답변은 2문장 이내, 각 답변 끝에 근거 조항을 적어 줘.">복사</button></div><pre>소스의 내용으로 학생 문의 대응 FAQ를 만들어 줘. 질문 10개, 답변은 2문장 이내, 각 답변 끝에 근거 조항을 적어 줘.</pre></div><div class="prompt"><div class="prompt-head"><span>신규 조교 온보딩</span>
+<button class="copy" data-copy="새로 온 조교가 첫 주에 알아야 할 내용을 체크리스트로 정리해 줘. 자주 틀리는 부분은 따로 강조해 줘.">복사</button></div><pre>새로 온 조교가 첫 주에 알아야 할 내용을 체크리스트로 정리해 줘. 자주 틀리는 부분은 따로 강조해 줘.</pre></div></div>
+<div class="tip"><b>확인할 점</b>생성된 가이드·FAQ는 담당자가 검토한 뒤 배포합니다.</div>
+</article></div><div class="panel"><h3>부서에서 같이 쓰기 전에</h3><div class="mini-grid"><div class="mini"><b>공유 권한</b><span>보기 전용 공유가 기본, 편집 권한은 담당자만</span></div><div class="mini"><b>올려도 되는 자료</b><span>공개된 규정·지침·매뉴얼, 학내 공지 자료</span></div><div class="mini"><b>올리면 안 되는 자료</b><span>학생 성적·연락처 등 개인정보, 비공개 심의 자료</span></div><div class="mini"><b>정기 점검</b><span>규정 개정 때 소스 교체, 담당자 지정해 관리</span></div></div></div></section>
+<section id="skill" class="part">
+<div class="part-head"><span class="tag">일 배운 신입</span><h2>Part 3 · 스킬</h2><p class="lead">매주 같은 설명을 반복하고 있다면 스킬 후보입니다. 2026년 9월 Google이 Gems를 스킬로 대체한다고 발표했고, 11월 17일부터 Gem은 Gemini 앱 설정 메뉴로 옮겨졌습니다. 교육용 계정의 Gem은 2027년 6월 1일 이전에는 종료되지 않습니다.</p></div>
+<div class="cards"><article class="card demo"><div class="card-top"><span class="badge demo">시연</span><h3>문의 회신 스킬 만들기와 불러 쓰기</h3></div>
+<p class="where"><b>어디서</b> Gemini 앱 → 더보기 → 맞춤설정 → 스킬</p>
+<div class="btn-row"><a class="btn" href="https://gemini.google.com" target="_blank" rel="noopener">Gemini 앱 열기 ↗</a></div>
+<ol class="steps"><li>만들기 → Gemini로 만들기 또는 수동으로 만들기</li><li>스킬 설명에 &quot;이럴 때 사용&quot;을 적기</li><li>새 채팅에서 @로 스킬 선택 → 문의 메일 붙여 넣기</li></ol>
+<div class="prompts"><p class="sub">프롬프트</p><div class="prompt"><div class="prompt-head"><span>Gemini로 만들기에 넣을 말</span>
+<button class="copy" data-copy="학생 문의 메일에 답장 초안을 쓰는 스킬을 만들고 싶어. 나는 부산대학교 학사지원팀 담당자이고, 문의를 유형별로 분류한 다음 정해진 형식으로 정중한 회신 초안을 쓰게 하고 싶어. 필요한 내용을 하나씩 물어봐 줘.">복사</button></div><pre>학생 문의 메일에 답장 초안을 쓰는 스킬을 만들고 싶어. 나는 부산대학교 학사지원팀 담당자이고, 문의를 유형별로 분류한 다음 정해진 형식으로 정중한 회신 초안을 쓰게 하고 싶어. 필요한 내용을 하나씩 물어봐 줘.</pre></div><div class="prompt"><div class="prompt-head"><span>수동으로 만들기 지시문</span>
+<button class="copy" data-copy="[역할]
+부산대학교 학사지원팀 학생 문의 응대 담당자
+
+[업무 절차]
+1. 문의 메일을 읽고 유형을 분류한다 (휴학·복학 / 수강 / 장학 / 증명서 / 기타)
+2. 학생이 물은 질문을 번호로 정리한다
+3. 질문마다 답을 쓰고, 근거가 필요한 내용은 [확인 필요]로 표시한다
+4. 회신 초안을 작성한다
+
+[출력 형식]
+- 맨 위: 문의 유형 한 줄
+- 회신 제목 1줄
+- 본문: 인사 1문장 + 질문별 답변 + 마무리 1문장, 전체 8문장 이내
+
+[하지 말 것]
+- 확정되지 않은 날짜·금액·규정을 단정하지 않는다
+- 학생 개인정보를 본문에 다시 적지 않는다
+
+[이럴 때 사용]
+학생 문의 메일에 회신할 때">복사</button></div><pre>[역할]
+부산대학교 학사지원팀 학생 문의 응대 담당자
+
+[업무 절차]
+1. 문의 메일을 읽고 유형을 분류한다 (휴학·복학 / 수강 / 장학 / 증명서 / 기타)
+2. 학생이 물은 질문을 번호로 정리한다
+3. 질문마다 답을 쓰고, 근거가 필요한 내용은 [확인 필요]로 표시한다
+4. 회신 초안을 작성한다
+
+[출력 형식]
+- 맨 위: 문의 유형 한 줄
+- 회신 제목 1줄
+- 본문: 인사 1문장 + 질문별 답변 + 마무리 1문장, 전체 8문장 이내
+
+[하지 말 것]
+- 확정되지 않은 날짜·금액·규정을 단정하지 않는다
+- 학생 개인정보를 본문에 다시 적지 않는다
+
+[이럴 때 사용]
+학생 문의 메일에 회신할 때</pre></div></div>
+<div class="tip"><b>확인할 점</b>결과가 어긋나면 결과를 고치지 말고 지시문을 고칩니다.</div>
+</article><article class="card practice"><div class="card-top"><span class="badge practice">실습 ⑤</span><h3>내 업무 스킬 만들기</h3></div>
+<p class="where"><b>어디서</b> Gemini 앱 → 더보기 → 맞춤설정 → 스킬</p>
+<div class="btn-row"><a class="btn" href="https://gemini.google.com" target="_blank" rel="noopener">Gemini 앱 열기 ↗</a></div>
+<ol class="steps"><li>고르기 · 매주 반복하는 업무 하나 선택</li><li>만들기 · 아래 템플릿을 고쳐 쓰거나 Gemini와 대화하며 초안 작성</li><li>시험하기 · 실제 예시로 돌려 보고 지시문 한 번 수정</li></ol>
+<div class="prompts"><p class="sub">프롬프트</p><div class="prompt"><div class="prompt-head"><span>빈 템플릿</span>
+<button class="copy" data-copy="[역할]
+
+[업무 절차]
+1.
+2.
+3.
+
+[출력 형식]
+
+[하지 말 것]
+
+[이럴 때 사용]
+">복사</button></div><pre>[역할]
+
+[업무 절차]
+1.
+2.
+3.
+
+[출력 형식]
+
+[하지 말 것]
+
+[이럴 때 사용]
+</pre></div></div>
+<div class="tip"><b>확인할 점</b>막히면 아래 부서별 아이디어 중 하나로 시작합니다.</div>
+</article></div><div class="panel"><h3>부서별 스킬 아이디어</h3><p class="muted">눌러서 펼친 뒤 복사해 내 업무에 맞게 고쳐 씁니다.</p><div class="ideas"><details class="idea"><summary>공문 문구 점검</summary><div class="prompt"><div class="prompt-head"><span>스킬 지시문</span>
+<button class="copy" data-copy="[역할]
+대학 행정 공문 검토 담당자
+
+[업무 절차]
+1. 붙여 넣은 공문을 맞춤법, 띄어쓰기, 존칭, 날짜·시간 표기, 숫자 표기 기준으로 점검한다
+2. 고칠 곳을 원문 / 수정안 / 이유 3열 표로 정리한다
+3. 마지막에 수정안을 반영한 전체 문안을 보여 준다
+
+[출력 형식]
+점검 표 → 수정된 전체 문안
+
+[하지 말 것]
+- 내용(일정, 금액, 대상)을 바꾸지 않는다
+- 표기 기준이 애매하면 단정하지 말고 [확인 필요]로 표시한다
+
+[이럴 때 사용]
+공문·안내문 발송 전 문구를 점검할 때">복사</button></div><pre>[역할]
+대학 행정 공문 검토 담당자
+
+[업무 절차]
+1. 붙여 넣은 공문을 맞춤법, 띄어쓰기, 존칭, 날짜·시간 표기, 숫자 표기 기준으로 점검한다
+2. 고칠 곳을 원문 / 수정안 / 이유 3열 표로 정리한다
+3. 마지막에 수정안을 반영한 전체 문안을 보여 준다
+
+[출력 형식]
+점검 표 → 수정된 전체 문안
+
+[하지 말 것]
+- 내용(일정, 금액, 대상)을 바꾸지 않는다
+- 표기 기준이 애매하면 단정하지 말고 [확인 필요]로 표시한다
+
+[이럴 때 사용]
+공문·안내문 발송 전 문구를 점검할 때</pre></div></details><details class="idea"><summary>회의록 후속 정리</summary><div class="prompt"><div class="prompt-head"><span>스킬 지시문</span>
+<button class="copy" data-copy="[역할]
+부서 회의 후속 업무 정리 담당자
+
+[업무 절차]
+1. 붙여 넣은 회의록에서 결정 사항, 할 일, 담당자, 마감일을 찾는다
+2. 결정되지 않은 사항은 따로 모은다
+3. 참석자에게 보낼 후속 안내 메일 초안을 쓴다
+
+[출력 형식]
+결정 사항 목록 → 할 일 표(할 일/담당/마감) → 미결 사항 → 후속 메일 초안
+
+[하지 말 것]
+- 회의록에 없는 담당자나 마감일을 만들지 않는다
+
+[이럴 때 사용]
+Meet 회의록이나 회의 메모를 정리할 때">복사</button></div><pre>[역할]
+부서 회의 후속 업무 정리 담당자
+
+[업무 절차]
+1. 붙여 넣은 회의록에서 결정 사항, 할 일, 담당자, 마감일을 찾는다
+2. 결정되지 않은 사항은 따로 모은다
+3. 참석자에게 보낼 후속 안내 메일 초안을 쓴다
+
+[출력 형식]
+결정 사항 목록 → 할 일 표(할 일/담당/마감) → 미결 사항 → 후속 메일 초안
+
+[하지 말 것]
+- 회의록에 없는 담당자나 마감일을 만들지 않는다
+
+[이럴 때 사용]
+Meet 회의록이나 회의 메모를 정리할 때</pre></div></details><details class="idea"><summary>행사 안내문</summary><div class="prompt"><div class="prompt-head"><span>스킬 지시문</span>
+<button class="copy" data-copy="[역할]
+대학 행사 홍보 담당자
+
+[업무 절차]
+1. 행사명, 일시, 장소, 대상, 신청 방법, 문의처를 확인하고 빠진 항목을 묻는다
+2. 홈페이지 공지용 안내문을 쓴다
+3. 같은 내용으로 문자(90자 이내)와 카카오톡 공지(3줄)를 쓴다
+
+[출력 형식]
+공지 안내문 → 문자 문구 → 카카오톡 3줄
+
+[하지 말 것]
+- 주어지지 않은 혜택이나 경품을 지어내지 않는다
+
+[이럴 때 사용]
+행사·설명회 안내를 여러 채널용으로 만들 때">복사</button></div><pre>[역할]
+대학 행사 홍보 담당자
+
+[업무 절차]
+1. 행사명, 일시, 장소, 대상, 신청 방법, 문의처를 확인하고 빠진 항목을 묻는다
+2. 홈페이지 공지용 안내문을 쓴다
+3. 같은 내용으로 문자(90자 이내)와 카카오톡 공지(3줄)를 쓴다
+
+[출력 형식]
+공지 안내문 → 문자 문구 → 카카오톡 3줄
+
+[하지 말 것]
+- 주어지지 않은 혜택이나 경품을 지어내지 않는다
+
+[이럴 때 사용]
+행사·설명회 안내를 여러 채널용으로 만들 때</pre></div></details><details class="idea"><summary>영문 메일</summary><div class="prompt"><div class="prompt-head"><span>스킬 지시문</span>
+<button class="copy" data-copy="[역할]
+대학 국제교류 업무 담당자
+
+[업무 절차]
+1. 한국어로 적은 요지를 받는다
+2. 받는 사람(유학생 / 해외 대학 담당자)에 맞는 격식으로 영문 메일을 쓴다
+3. 메일 아래에 한국어 대역을 붙인다
+
+[출력 형식]
+Subject → 영문 본문 → 한국어 대역
+
+[하지 말 것]
+- 날짜를 모호하게 쓰지 않는다 (예: March 3, 2027 형식)
+- 요지에 없는 약속을 추가하지 않는다
+
+[이럴 때 사용]
+유학생이나 해외 기관에 영문 메일을 보낼 때">복사</button></div><pre>[역할]
+대학 국제교류 업무 담당자
+
+[업무 절차]
+1. 한국어로 적은 요지를 받는다
+2. 받는 사람(유학생 / 해외 대학 담당자)에 맞는 격식으로 영문 메일을 쓴다
+3. 메일 아래에 한국어 대역을 붙인다
+
+[출력 형식]
+Subject → 영문 본문 → 한국어 대역
+
+[하지 말 것]
+- 날짜를 모호하게 쓰지 않는다 (예: March 3, 2027 형식)
+- 요지에 없는 약속을 추가하지 않는다
+
+[이럴 때 사용]
+유학생이나 해외 기관에 영문 메일을 보낼 때</pre></div></details><details class="idea"><summary>출장 보고서</summary><div class="prompt"><div class="prompt-head"><span>스킬 지시문</span>
+<button class="copy" data-copy="[역할]
+출장 결과 보고서 작성 담당자
+
+[업무 절차]
+1. 메모를 받아 출장 개요(일시, 장소, 목적, 참석자)를 정리한다
+2. 주요 내용과 시사점을 나눈다
+3. 후속 조치를 할 일과 담당으로 정리한다
+
+[출력 형식]
+1. 출장 개요 2. 주요 내용 3. 시사점 4. 후속 조치 (명사형 어미)
+
+[하지 말 것]
+- 메모에 없는 수치나 발언을 만들지 않는다
+
+[이럴 때 사용]
+출장·회의 참석 메모를 보고서로 정리할 때">복사</button></div><pre>[역할]
+출장 결과 보고서 작성 담당자
+
+[업무 절차]
+1. 메모를 받아 출장 개요(일시, 장소, 목적, 참석자)를 정리한다
+2. 주요 내용과 시사점을 나눈다
+3. 후속 조치를 할 일과 담당으로 정리한다
+
+[출력 형식]
+1. 출장 개요 2. 주요 내용 3. 시사점 4. 후속 조치 (명사형 어미)
+
+[하지 말 것]
+- 메모에 없는 수치나 발언을 만들지 않는다
+
+[이럴 때 사용]
+출장·회의 참석 메모를 보고서로 정리할 때</pre></div></details></div></div></section>
+<section id="studio" class="part">
+<div class="part-head"><span class="tag">알아서 팀원</span><h2>Part 4 · Workspace Studio</h2><p class="lead">스킬은 내가 부를 때 일하고, Studio 플로우는 정해진 조건이 되면 알아서 움직입니다. 시작 조건 → Gemini 판단 → 실행.</p></div>
+<div class="cards"><article class="card demo"><div class="card-top"><span class="badge demo">시연</span><h3>장학 문의 자동 정리 플로우</h3></div>
+<p class="where"><b>어디서</b> Workspace Studio → Describe a task for Gemini</p>
+<div class="btn-row"><a class="btn" href="https://studio.workspace.google.com" target="_blank" rel="noopener">Workspace Studio 열기 ↗</a></div>
+<ol class="steps"><li>입력창에 아래 설명 붙여 넣기 → 만들기</li><li>Gemini가 만든 단계 확인 (시작 조건 / 판단 / 기록 / 알림)</li><li>테스트 실행 후 실행 기록 확인</li></ol>
+<div class="prompts"><p class="sub">프롬프트</p><div class="prompt"><div class="prompt-head"><span>플로우 설명</span>
+<button class="copy" data-copy="제목이나 본문에 &#x27;장학&#x27;이 들어간 메일이 오면 Gemini가 내용을 3줄로 요약하고 문의 유형(신청 / 선발 결과 / 지급 / 기타)을 분류해 줘. 그 결과를 &#x27;장학 문의 기록&#x27; 스프레드시트에 한 줄씩 추가하고, Google Chat으로 나에게 알려 줘.">복사</button></div><pre>제목이나 본문에 &#x27;장학&#x27;이 들어간 메일이 오면 Gemini가 내용을 3줄로 요약하고 문의 유형(신청 / 선발 결과 / 지급 / 기타)을 분류해 줘. 그 결과를 &#x27;장학 문의 기록&#x27; 스프레드시트에 한 줄씩 추가하고, Google Chat으로 나에게 알려 줘.</pre></div></div>
+<div class="tip"><b>확인할 점</b>언제 시작하는지와 어떤 앱을 쓰는지를 구체적으로 적을수록 플로우가 정확하게 만들어집니다.</div>
+</article><article class="card try"><div class="card-top"><span class="badge try">따라 하기</span><h3>직접 켜 보기 · 아침 일정 요약</h3></div>
+<p class="where"><b>어디서</b> Workspace Studio</p>
+<div class="btn-row"><a class="btn" href="https://studio.workspace.google.com" target="_blank" rel="noopener">Workspace Studio 열기 ↗</a></div>
+<ol class="steps"><li>입력창에 아래 설명 붙여 넣기 → 만들기</li><li>단계 확인 후 사용 설정</li><li>다음 날 아침 메일 확인, 필요 없으면 내 플로우 목록에서 끄기</li></ol>
+<div class="prompts"><p class="sub">프롬프트</p><div class="prompt"><div class="prompt-head"><span>플로우 설명</span>
+<button class="copy" data-copy="평일 오전 8시에 오늘 Google Calendar 일정을 시간순으로 요약해서 Gmail로 나에게 보내 줘.">복사</button></div><pre>평일 오전 8시에 오늘 Google Calendar 일정을 시간순으로 요약해서 Gmail로 나에게 보내 줘.</pre></div></div>
+<div class="tip"><b>확인할 점</b>켜 둔 플로우는 목록에서 끄거나 삭제할 수 있습니다.</div>
+</article></div></section>
+<section id="meet" class="part">
+<div class="part-head"><span class="tag">회의 서기</span><h2>Part 5 · Meet 회의록</h2><p class="lead">버튼 하나로 회의록을 켜고, 회의가 끝나면 Drive에 저장된 문서와 요약 메일을 확인합니다.</p></div>
+<div class="cards"><article class="card demo"><div class="card-top"><span class="badge demo">시연</span><h3>회의록 켜기부터 후속 업무까지</h3></div>
+<p class="where"><b>어디서</b> Google Meet</p>
+<div class="btn-row"><a class="btn" href="https://meet.google.com" target="_blank" rel="noopener">Meet 열기 ↗</a></div>
+<ol class="steps"><li>회의 화면 오른쪽 위 회의록 작성 버튼 → 시작</li><li>회의 언어가 한국어인지 확인 (회의록이 켜지면 참석자 모두에게 표시됨)</li><li>회의 종료 후 Drive의 회의록 문서와 요약 메일 확인</li><li>회의록 문서를 &#x27;회의록 후속 정리&#x27; 스킬에 넣어 후속 메일까지</li></ol>
+<div class="prompts"><p class="sub">프롬프트</p><div class="prompt"><div class="prompt-head"><span>회의록으로 후속 메일</span>
+<button class="copy" data-copy="이 회의록에서 결정 사항과 담당자별 할 일, 마감일을 표로 정리하고, 참석자에게 보낼 후속 안내 메일 초안을 써 줘. 회의록에 없는 내용은 추가하지 마.">복사</button></div><pre>이 회의록에서 결정 사항과 담당자별 할 일, 마감일을 표로 정리하고, 참석자에게 보낼 후속 안내 메일 초안을 써 줘. 회의록에 없는 내용은 추가하지 마.</pre></div></div>
+<div class="tip"><b>확인할 점</b>회의 시작 때 회의록을 켠다고 참석자에게 미리 알립니다.</div>
+</article></div></section>
+<section id="files" class="part"><div class="part-head"><span class="tag">자료실</span><h2>실습 자료 모아 보기</h2>
+<p class="lead">모든 자료는 실습용 가상 자료입니다. .txt·.csv 파일은 Drive에 올린 뒤 Google 문서·시트로 열어 쓰면 Gemini가 바로 읽습니다.</p></div>
+<div class="panel"><ul class="lib"><li><a href="files/01_leave_inquiry_mail.txt" download="01_휴학문의_메일.txt">01_휴학문의_메일.txt</a><span>실습 ① 학생 문의 회신 초안</span></li><li><a href="files/02_ot_prep_mail_thread.txt" download="02_신입생OT_준비_메일스레드.txt">02_신입생OT_준비_메일스레드.txt</a><span>Gmail 스레드 요약 · 실습 ③ 트래커</span></li><li><a href="files/03_academic_calendar.txt" download="03_학사일정_2027-1학기.txt">03_학사일정_2027-1학기.txt</a><span>실습 ② 안내문 초안의 근거 자료</span></li><li><a href="files/04_course_change_notice.txt" download="04_수강정정_안내문_초안.txt">04_수강정정_안내문_초안.txt</a><span>실습 ② 안내문 다시 쓰기</span></li><li><a href="files/05_event_applicants.csv" download="05_행사신청자_명단.csv">05_행사신청자_명단.csv</a><span>Sheets 명단 정리·집계 (중복 3건 포함)</span></li><li><a href="files/06_ot2026_plan.txt" download="06_2026신입생OT_계획.txt">06_2026신입생OT_계획.txt</a><span>Drive 여러 파일 요약</span></li><li><a href="files/07_ot2026_budget.csv" download="07_2026신입생OT_예산.csv">07_2026신입생OT_예산.csv</a><span>Drive 여러 파일 요약</span></li><li><a href="files/08_ot2026_report.txt" download="08_2026신입생OT_결과보고.txt">08_2026신입생OT_결과보고.txt</a><span>Drive 여러 파일 요약</span></li><li><a href="files/09_manual_scholarship.md" download="09_매뉴얼_장학업무.md">09_매뉴얼_장학업무.md</a><span>실습 ④ 매뉴얼 노트북 소스</span></li><li><a href="files/10_manual_certificates.md" download="10_매뉴얼_증명서발급.md">10_매뉴얼_증명서발급.md</a><span>실습 ④ 매뉴얼 노트북 소스</span></li><li><a href="files/11_exchange_info_session.txt" download="11_교환학생_설명회_안내문.txt">11_교환학생_설명회_안내문.txt</a><span>Slides 슬라이드 초안</span></li></ul></div></section>
+<section id="wrap" class="part"><div class="part-head"><span class="tag">마무리</span><h2>이럴 때 이 동료</h2>
+<p class="lead">반복은 맡기고, 판단은 우리가.</p></div>
+<div class="panel"><div class="mini-grid three"><div class="mini"><b>메일이 길 때</b><span>Gmail 사이드 패널로 요약과 회신 초안</span></div><div class="mini"><b>파일이 흩어졌을 때</b><span>Drive 사이드 패널로 여러 파일 한 번에</span></div><div class="mini"><b>규정을 찾을 때</b><span>Notebook에 묻고 인용으로 확인</span></div><div class="mini"><b>매주 같은 요청</b><span>스킬로 한 번 만들어 계속 재사용</span></div><div class="mini"><b>조건이 반복될 때</b><span>Studio 플로우로 자동 실행</span></div><div class="mini"><b>회의가 있을 때</b><span>Meet 회의록 켜고 결과 문서 활용</span></div></div></div>
+<div class="panel"><h3>오늘 만든 결과물</h3><div class="checks"><label class="check"><input type="checkbox" data-key="out0"><span><b>회신 초안</b></span></label><label class="check"><input type="checkbox" data-key="out1"><span><b>수강 정정 안내문 (쉬운 버전·영문)</b></span></label><label class="check"><input type="checkbox" data-key="out2"><span><b>업무 트래커 시트</b></span></label><label class="check"><input type="checkbox" data-key="out3"><span><b>매뉴얼 노트북</b></span></label><label class="check"><input type="checkbox" data-key="out4"><span><b>내 업무 스킬</b></span></label><label class="check"><input type="checkbox" data-key="out5"><span><b>Studio 플로우</b></span></label></div></div>
+
+</section>
+</main>
+
+<footer><div class="wrap">
+  강사 윤명희 · 에세이(Esay) 대표 · Google Certified Trainer<br>
+  이 페이지의 실습 자료는 모두 실습용 가상 자료입니다. 실제 업무 자료나 개인정보를 Gemini에 올릴 때는 학교 지침을 따릅니다.
+</div></footer>
+
+<div class="toast" id="toast">복사했습니다</div>
+
+<script>
+const FILES = {"01_leave_inquiry_mail.txt": "제목: 휴학 신청 기간 문의드립니다\n\n학사지원팀 선생님께,\n\n안녕하세요. 사회학과 2학년 김민준입니다.\n다음 학기에 휴학을 하려고 하는데 몇 가지 여쭤보고 싶어 메일 드립니다.\n\n1. 일반휴학 신청 기간이 언제부터 언제까지인가요?\n2. 등록금을 내기 전에 신청해야 하나요, 내고 나서 해도 되나요?\n3. 1학기만 휴학하고 2학기에 바로 복학하려면 따로 신청해야 하나요?\n4. 군휴학을 하게 되면 추가로 내야 하는 서류가 있나요?\n\n학교 홈페이지 공지를 찾아봤는데 작년 공지만 보여서 문의드립니다.\n바쁘신데 확인해 주시면 감사하겠습니다.\n\n김민준 드림\n(학번 2025-00000 / 연락처 010-0000-0000)\n\n※ 실습용 가상 메일입니다.\n", "02_ot_prep_mail_thread.txt": "제목: [2027 신입생 오리엔테이션] 준비 업무 정리\n\n──────── 메일 1 ────────\n보낸 사람: 박지현 팀장\n받는 사람: OT 준비팀\n\n안녕하세요, 팀장 박지현입니다.\n2027 신입생 오리엔테이션 준비 업무를 아래와 같이 나눕니다.\n\n- 행사장(대강당) 대관 확정: 이서준 주무관, 1월 10일까지\n- 학과별 참석 인원 취합: 최유나 조교, 1월 17일까지\n- 기념품 견적 3곳 비교: 정하은 주무관, 1월 15일까지\n- 안내 책자 원고 취합: 이서준 주무관, 1월 24일까지\n\n예산은 지난해와 같은 수준(약 1,200만 원)으로 잡아 주세요.\n행사 날짜는 2월 20일(금)로 잠정 결정했습니다.\n\n──────── 메일 2 ────────\n보낸 사람: 정하은 주무관\n받는 사람: OT 준비팀\n\n기념품 견적은 업체 2곳까지 받았고, 나머지 1곳은 1월 16일에 받을 예정이라\n마감을 하루 늦춰도 될지 여쭙니다.\n그리고 올해는 텀블러 대신 에코백으로 바꾸자는 의견이 있었는데 결정이 필요합니다.\n\n──────── 메일 3 ────────\n보낸 사람: 최유나 조교\n받는 사람: OT 준비팀\n\n학과별 인원은 현재 14개 학과 중 9개 학과가 회신했습니다.\n나머지 5개 학과는 1월 15일에 한 번 더 요청하겠습니다.\n그런데 대강당 좌석이 1,000석인데, 지금 추세면 1,100명이 넘을 수 있어서\n2회차 운영을 검토해야 할 것 같습니다.\n\n──────── 메일 4 ────────\n보낸 사람: 박지현 팀장\n받는 사람: OT 준비팀\n\n기념품 마감은 1월 16일로 연장합니다. 에코백 여부는 다음 주 회의에서 정하겠습니다.\n2회차 운영은 인원 취합이 끝나면 다시 판단하겠습니다.\n이서준 주무관님은 대강당 오후 시간대도 함께 가예약해 주세요.\n\n※ 실습용 가상 메일입니다.\n", "03_academic_calendar.txt": "2027학년도 1학기 학사일정 (실습용 가상 자료)\n\n- 2월 3일(수) ~ 2월 5일(금): 수강신청\n- 2월 22일(월) ~ 2월 26일(금): 1학기 등록금 납부\n- 3월 2일(화): 1학기 개강\n- 3월 3일(수) ~ 3월 9일(화): 수강 정정 기간 (온라인, 학생지원시스템)\n- 3월 10일(수) ~ 3월 12일(금): 수강 정정 결과 확인 및 이의 신청\n- 3월 22일(월) ~ 3월 26일(금): 수강 철회 기간\n- 4월 19일(월) ~ 4월 23일(금): 중간고사\n- 6월 14일(월) ~ 6월 18일(금): 기말고사\n\n※ 수강 정정 기간에는 학점 범위(최소 12학점 ~ 최대 19학점) 안에서만 변경 가능\n※ 정정 후 학점이 12학점 미만이 되면 학과 사무실 승인 필요\n※ 실습용 가상 자료로, 실제 부산대학교 학사일정과 다릅니다.\n", "04_course_change_notice.txt": "2027학년도 1학기 수강 정정 안내\n\n1. 수강 정정 기간: 2027. 3. 3.(수) 10:00 ~ 3. 9.(화) 17:00\n2. 신청 방법: 학생지원시스템 → 수업 → 수강신청 → 수강 정정 메뉴에서 신청\n3. 유의 사항\n  가. 수강 정정은 신청 학점 범위(12학점 이상 19학점 이하) 안에서만 가능함\n  나. 정정 결과 12학점 미만이 되는 경우 소속 학과 사무실의 사전 승인을 받아야 함\n  다. 폐강 교과목 수강생은 정정 기간 중 대체 교과목을 신청하여야 함\n  라. 정정 기간 종료 후에는 추가 변경이 불가하므로 기간 내 반드시 결과를 확인할 것\n4. 결과 확인 및 이의 신청: 2027. 3. 10.(수) ~ 3. 12.(금), 학생지원시스템에서 확인\n5. 문의: 학사지원팀 (051-000-0000)\n\n※ 실습용 가상 안내문입니다.\n", "05_event_applicants.csv": "신청일시,이름,학과,학년,연락처,이메일,참가 세션\n2027-01-09 13:28,정서윤,국어국문학과,1,010-0000-1004,student05@example.com,2부(오후)\n2027-01-11 15:42,조예준,국어국문학과,4,010-0000-1006,student07@example.com,1부(오전)\n2027-01-12 09:52,안준서,화학과,4,010-0000-1016,student17@example.com,2부(오후)\n2027-01-11 09:48,손지훈,컴퓨터공학과,3,010-0000-1024,student25@example.com,1부(오전)\n2027-01-09 14:31,신하은,국어국문학과,2,010-0000-1013,student14@example.com,2부(오후)\n2027-01-07 12:17,오지안,간호학과,2,010-0000-1011,student12@example.com,1부(오전)\n2027-01-08 12:21,최하준,사회학과,1,010-0000-1003,student04@example.com,1부(오전)\n2027-01-06 12:13,홍지민,화학과,2,010-0000-1019,student20@example.com,1부(오전)\n2027-01-07 13:20,전서진,사회학과,3,010-0000-1020,student21@example.com,2부(오후)\n2027-01-10 16:41,양하린,사회학과,4,010-0000-1023,student24@example.com,1부(오전)\n2027-01-12 16:49,윤지호,컴퓨터공학과,1,010-0000-1007,student08@example.com,1부(오전)\n2027-01-05 09:00,김서연,기계공학부,2,010-0000-1000,student01@example.com,2부(오후)\n2027-01-10 14:35,강민서,간호학과,1,010-0000-1005,student06@example.com,1부(오전)\n2027-01-06 11:10,한유진,사회학과,2,010-0000-1010,student11@example.com,2부(오후)\n2027-01-13 10:59,송다인,간호학과,4,010-0000-1017,student18@example.com,2부(오후)\n2027-01-08 13:24,서건우,사회학과,3,010-0000-1012,student13@example.com,1부(오전)\n2027-01-14 14:57,홍지민,화학과,2,010-0000-1019,student20@example.com,1부(오전)\n2027-01-14 13:09,최하준,사회학과,1,010-0000-1003,student04@example.com,1부(오전)\n2027-01-05 10:03,임시우,국어국문학과,2,010-0000-1009,student10@example.com,1부(오전)\n2027-01-06 10:07,이도윤,화학과,1,010-0000-1001,student02@example.com,1부(오전)\n2027-01-14 11:33,오지안,간호학과,2,010-0000-1011,student12@example.com,1부(오전)\n2027-01-08 14:27,고윤서,기계공학부,4,010-0000-1021,student22@example.com,2부(오후)\n2027-01-09 15:34,문태윤,사회학과,1,010-0000-1022,student23@example.com,1부(오전)\n2027-01-11 16:45,황채원,사회학과,2,010-0000-1015,student16@example.com,2부(오후)\n2027-01-13 09:56,장수아,화학과,1,010-0000-1008,student09@example.com,2부(오후)\n2027-01-05 12:09,허나윤,기계공학부,3,010-0000-1027,student28@example.com,2부(오후)\n2027-01-13 11:02,백현우,화학과,1,010-0000-1026,student27@example.com,2부(오후)\n2027-01-07 11:14,박지우,컴퓨터공학과,1,010-0000-1002,student03@example.com,2부(오후)\n2027-01-10 15:38,권도현,국어국문학과,1,010-0000-1014,student15@example.com,1부(오전)\n2027-01-12 10:55,배소율,간호학과,4,010-0000-1025,student26@example.com,1부(오전)\n2027-01-05 11:06,류은우,기계공학부,2,010-0000-1018,student19@example.com,1부(오전)\n", "06_ot2026_plan.txt": "2026 신입생 오리엔테이션 운영 계획 (실습용 가상 자료)\n\n1. 일시: 2026. 2. 19.(목) 10:00 ~ 16:00\n2. 장소: 대강당(1,000석), 학과별 분반 장소는 각 단과대학 강의실\n3. 대상: 2026학년도 신입생 약 980명\n4. 주관: 학생지원과 / 협조: 각 단과대학 행정실, 총학생회\n5. 주요 프로그램\n  - 10:00 총장 환영사, 대학 생활 안내\n  - 11:00 학사 제도 안내(수강신청, 졸업 요건)\n  - 13:00 학과별 분반 모임\n  - 15:00 캠퍼스 투어(희망자)\n6. 담당\n  - 행사 총괄: 박지현 팀장\n  - 대관·시설: 이서준 주무관\n  - 기념품·인쇄물: 정하은 주무관\n  - 학과 연락: 최유나 조교\n7. 예산: 약 1,150만 원 (세부 내역은 예산 파일 참고)\n", "07_ot2026_budget.csv": "항목,세부 내용,수량,단가(원),금액(원),비고\n기념품,텀블러,1000,4500,4500000,업체 A\n안내 책자,48쪽 컬러 인쇄,1000,2800,2800000,\n현수막·배너,대강당 및 교내,12,120000,1440000,\n음향·영상 장비,대강당 장비 대여,1,1300000,1300000,\n다과,분반 모임 다과,1000,1200,1200000,\n기타,예비비,1,260000,260000,\n합계,,,,11500000,\n", "08_ot2026_report.txt": "2026 신입생 오리엔테이션 결과 보고 (실습용 가상 자료)\n\n1. 참석 인원: 신입생 932명 (대상 대비 95%)\n2. 집행 예산: 11,320,000원 (계획 대비 18만 원 절감)\n3. 만족도 조사 (응답 612명, 5점 만점)\n  - 전체 만족도 4.1\n  - 학사 제도 안내 3.6 (설명이 길고 자료가 부족했다는 의견 다수)\n  - 학과별 분반 모임 4.4\n4. 개선 사항\n  - 대강당 좌석이 부족해 일부 학생이 서서 참여함 → 내년에는 2회차 운영 검토\n  - 기념품(텀블러) 선호도가 낮음 → 에코백 등 대체 품목 검토\n  - 학사 제도 안내는 자료를 미리 배포하고 질의응답 중심으로 변경\n5. 담당: 학생지원과 박지현 팀장\n", "09_manual_scholarship.md": "# 장학 업무 처리 매뉴얼 (실습용 가상 자료)\n\n## 제1조 (목적)\n이 매뉴얼은 교내 장학금 신청·선발·지급 업무를 일관되게 처리하기 위하여 필요한 사항을 정한다.\n\n## 제2조 (장학금 종류)\n1. 성적우수장학금: 직전 학기 평점평균 3.8 이상, 15학점 이상 이수자\n2. 생활지원장학금: 소득 분위 4구간 이하 재학생\n3. 근로장학금: 교내 부서 근로 학생, 시간당 지급\n4. 학과추천장학금: 학과 자체 기준에 따라 추천된 학생\n\n## 제3조 (신청 자격 공통 요건)\n1. 신청 학기에 등록을 마친 재학생이어야 한다.\n2. 휴학생은 장학금을 신청할 수 없다. 단, 복학 예정자는 복학 신청을 마친 경우 신청할 수 있다.\n3. 직전 학기 학사경고를 받은 학생은 성적우수장학금을 받을 수 없다.\n\n## 제4조 (중복 수혜)\n1. 성적우수장학금과 학과추천장학금은 중복하여 받을 수 없으며, 금액이 큰 장학금을 우선 지급한다.\n2. 근로장학금은 다른 장학금과 중복하여 받을 수 있다.\n3. 교외 장학금과의 중복은 등록금 범위 안에서만 허용한다.\n\n## 제5조 (신청 기간과 방법)\n1. 신청 기간: 매 학기 개강 전 3주간\n2. 신청 방법: 학생지원시스템 → 장학 → 장학금 신청\n3. 제출 서류: 장학금 신청서, 개인정보 수집·이용 동의서 (생활지원장학금은 소득 확인 서류 추가)\n\n## 제6조 (지급)\n1. 등록금 감면 방식으로 지급하는 것을 원칙으로 한다.\n2. 등록금 납부 후 선발된 경우 본인 명의 계좌로 환급한다. 환급은 선발 확정 후 2주 이내에 처리한다.\n\n## 제7조 (환수)\n1. 지급 학기 중 자퇴·제적된 경우 장학금 전액을 환수한다.\n2. 지급 학기 중 휴학한 경우 해당 학기 장학금은 다음 복학 학기로 이월한다.\n\n## 제8조 (자주 받는 문의 처리 기준)\n1. 신청 기간이 지난 경우: 추가 신청은 받지 않으며, 다음 학기 신청을 안내한다.\n2. 선발 결과 문의: 결과는 학생지원시스템에서만 공개하며, 전화로 개별 결과를 알리지 않는다.\n3. 소득 분위 이의 신청: 한국장학재단 소득 산정 결과를 따르며, 이의 신청은 재단에 직접 하도록 안내한다.\n", "10_manual_certificates.md": "# 증명서 발급 업무 안내 (실습용 가상 자료)\n\n## 1. 발급 가능한 증명서\n- 재학증명서, 휴학증명서, 졸업(예정)증명서, 성적증명서, 학적부(본인 요청 시)\n- 영문 증명서는 재학·졸업·성적증명서만 발급한다.\n\n## 2. 발급 방법\n1. 인터넷 발급: 학교 홈페이지 → 증명서 발급 → 본인 인증 후 출력 (24시간)\n2. 무인 발급기: 학생회관 1층, 도서관 1층 (평일 09:00 ~ 18:00)\n3. 방문 발급: 학사지원팀 창구 (평일 09:00 ~ 17:30, 점심시간 12:00 ~ 13:00 제외)\n4. 우편 발급: 신청서와 수수료를 보내면 3일 이내 발송\n\n## 3. 수수료\n- 재학생·휴학생: 인터넷·무인 발급기 무료, 방문 발급 1부당 500원\n- 졸업생: 인터넷 1부당 1,000원, 방문 1부당 1,000원\n- 영문 증명서: 1부당 1,000원 (재학생 포함)\n- 우편 발급: 증명서 수수료 + 등기 우편 요금\n\n## 4. 대리 발급\n- 대리인은 위임장, 위임자 신분증 사본, 대리인 신분증을 지참하여 방문 발급만 가능하다.\n- 성적증명서와 학적부는 대리 발급하지 않는다.\n\n## 5. 자주 받는 문의\n- 졸업예정증명서는 마지막 학기 등록을 마친 학생만 발급할 수 있다.\n- 성적증명서에 F 학점이 표시되는지 묻는 경우: 재수강으로 대체된 과목은 표시되지 않는다.\n- 공휴일에는 인터넷 발급만 가능하다.\n", "11_exchange_info_session.txt": "2027-2학기 교환학생 프로그램 설명회 안내 (실습용 가상 자료)\n\n1. 일시: 2027. 3. 18.(목) 15:00 ~ 16:30\n2. 장소: 국제관 2층 세미나실 (온라인 동시 중계)\n3. 대상: 2027-2학기 교환학생 파견을 희망하는 학부 재학생\n4. 내용\n  - 파견 가능 대학 소개 (12개국 38개 대학)\n  - 지원 자격: 2개 학기 이상 이수, 평점평균 3.0 이상, 공인 어학 성적\n  - 선발 일정: 서류 접수 4월 1일 ~ 4월 9일, 면접 4월 20일, 결과 발표 4월 30일\n  - 장학 지원: 항공료 일부 지원, 파견 기간 중 등록금은 본교에 납부\n  - 선배 파견 학생 경험 나눔 (3명)\n5. 신청: 국제교류팀 홈페이지 사전 신청 (당일 현장 참석 가능)\n6. 문의: 국제교류팀 (051-000-0000)\n"};
+const toast = document.getElementById('toast');
+let tt;
+function showToast(msg){ toast.textContent = msg; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(()=>toast.classList.remove('show'), 1600); }
+
+async function copyText(text){
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch(e){
+    const ta = document.createElement('textarea'); ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch(_){}
+    ta.remove(); return ok;
+  }
+}
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('.copy');
+  if (b){
+    e.preventDefault();
+    const ok = await copyText(b.dataset.copy);
+    showToast(ok ? '복사했습니다. 붙여 넣기(Ctrl+V)만 하면 됩니다' : '복사하지 못했습니다. 텍스트를 직접 선택해 주세요');
+    if (ok){ const t = b.textContent; b.textContent = '복사됨'; b.classList.add('done'); setTimeout(()=>{ b.textContent = t; b.classList.remove('done'); }, 1500); }
+    return;
+  }
+  const m = e.target.closest('.btn.mail');
+  if (m){
+    const body = (FILES[m.dataset.file] || '').replace(/^제목:.*\n+/, '');
+    const url = 'https://mail.google.com/mail/?view=cm&fs=1&su=' + encodeURIComponent(m.dataset.subject) + '&body=' + encodeURIComponent(body);
+    window.open(url, '_blank', 'noopener');
+    showToast('받는 사람에 내 메일 주소를 넣고 보내세요');
+  }
+});
+
+/* 체크리스트 저장 (이 브라우저에만) */
+const store = {
+  get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+  set(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+};
+const boxes = document.querySelectorAll('input[type=checkbox][data-key]');
+function updateCount(){
+  const c = document.querySelectorAll('input[data-key^=chk]');
+  const n = [...c].filter(x=>x.checked).length;
+  const el = document.getElementById('chk-count'); if (el) el.textContent = n + ' / ' + c.length;
+}
+boxes.forEach(b => {
+  b.checked = store.get('pnu-ai-' + b.dataset.key) === '1';
+  b.addEventListener('change', () => { store.set('pnu-ai-' + b.dataset.key, b.checked ? '1' : '0'); updateCount(); });
+});
+updateCount();
+
+/* 현재 파트 탭 강조 */
+const links = [...document.querySelectorAll('nav.tabs a')];
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting){
+      links.forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#' + en.target.id));
+      const on = links.find(l => l.classList.contains('on')); if (on){ const w = on.parentElement; w.scrollTo({left: on.offsetLeft - w.clientWidth/2 + on.offsetWidth/2, behavior:'smooth'}); }
+    }
+  });
+}, {rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section.part').forEach(s => io.observe(s));
+</script>
+</body>
+</html>
