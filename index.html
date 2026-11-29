@@ -129,6 +129,12 @@ footer{margin-top:48px;padding:28px 0 40px;border-top:1px solid var(--line);colo
 .lib li{align-items:center}
 .lib .gcopy{margin-left:auto;font-weight:600}
 a.gcopy{background:#E8F0FE;border-color:#C6DAFC;color:#1A73E8}
+.mailget{border:2px solid #F29900}
+#mailget{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+#mailget input{flex:1 1 240px;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.mailget-msg{min-height:1.4em;margin:6px 0;font-weight:700}
+.mailget-msg.ok{color:#188038}.mailget-msg.err{color:#D93025}
+.small{font-size:13px}
 </style>
 </head>
 <body>
@@ -1195,6 +1201,22 @@ const io = new IntersectionObserver(entries => {
   });
 }, {rootMargin:'-45% 0px -50% 0px'});
 document.querySelectorAll('section.part').forEach(s => io.observe(s));
+</script>
+<script>
+(function(){
+  var f=document.getElementById('mailget'); if(!f) return;
+  var msg=document.getElementById('mailget-msg'), btn=f.querySelector('button');
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var email=f.email.value.trim();
+    btn.disabled=true; msg.className='mailget-msg'; msg.textContent='보내는 중…';
+    fetch(f.dataset.api+'?email='+encodeURIComponent(email))
+      .then(function(r){return r.json();})
+      .then(function(d){msg.className='mailget-msg '+(d.ok?'ok':'err'); msg.textContent=d.msg;})
+      .catch(function(){msg.className='mailget-msg err'; msg.textContent='연결에 실패했습니다. 잠시 뒤 다시 시도하거나 「Gmail로 나에게 보내기」를 이용해 주세요.';})
+      .finally(function(){btn.disabled=false;});
+  });
+})();
 </script>
 </body>
 </html>
