@@ -147,6 +147,11 @@ a.gcopy{background:#E8F0FE;border-color:#C6DAFC;color:#1A73E8}
 .copy-guide img{flex:0 0 auto;width:300px;max-width:100%;border:1px solid var(--line);border-radius:8px;background:#fff}
 .survey{display:flex;flex-direction:column;align-items:center;gap:12px}
 .survey img{border:1px solid var(--line);border-radius:12px;background:#fff;padding:6px}
+.srclist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.srclist li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:9px 12px;border:1px dashed #F29900;border-radius:12px;background:#fff}
+.srclist a{font-weight:700;color:var(--text,#202124);text-decoration:none}
+.srclist a:hover{text-decoration:underline}
+.srclist span{color:#5f6368;font-size:13px}
 </style>
 </head>
 <body>
@@ -586,6 +591,149 @@ a.gcopy{background:#E8F0FE;border-color:#C6DAFC;color:#1A73E8}
 <button class="copy" data-copy="학과별, 참가 세션별 신청 인원 집계표를 새 표로 만들어 줘.">복사</button></div><pre>학과별, 참가 세션별 신청 인원 집계표를 새 표로 만들어 줘.</pre></div><div class="prompt"><div class="prompt-head"><span>수식 도움</span>
 <button class="copy" data-copy="이메일 열에서 중복을 찾는 수식을 알려 주고, 수식이 어떻게 동작하는지 한 줄로 설명해 줘.">복사</button></div><pre>이메일 열에서 중복을 찾는 수식을 알려 주고, 수식이 어떻게 동작하는지 한 줄로 설명해 줘.</pre></div></div>
 <div class="tip"><b>확인할 점</b>원본 시트는 사본으로 작업하고, 수식 결과는 몇 개를 손으로 검산합니다.</div>
+</article><article class="card try"><div class="card-top"><span class="badge try">따라 하기</span><h3>Sheets ② 근로장학생 근무기록 집계</h3></div>
+<p class="where"><b>어디서</b> Sheets 사이드 패널</p>
+<div class="btn-row"><a class="btn" href="https://sheets.google.com" target="_blank" rel="noopener">Sheets 열기 ↗</a></div>
+<ol class="steps"><li>근무기록 「사본 만들기」 → 내 Drive에 시트로 바로 열림</li><li>오른쪽 위 Gemini 버튼 → 프롬프트를 순서대로 붙여 넣기</li><li>결과 확인 · 학생 한 명의 합계를 손으로 검산</li></ol>
+<div class="files"><p class="sub">실습 자료</p><div class="copy-guide"><div class="cg-text"><b>내려받지 말고 사본으로 가져오기</b>
+<ol><li>파일 오른쪽 파란 <span class="cg-btn">내 Drive에 사본 만들기 ↗</span> 클릭</li>
+<li>새 탭의 「문서 복사」 화면에서 <span class="cg-blue">사본 만들기</span> 클릭</li>
+<li>내 Drive에 Google 문서·시트로 저장 → 바로 Gemini 사용</li></ol></div>
+<img src="img/copy-dialog.png" alt="문서 복사 화면의 사본 만들기 버튼" loading="lazy"></div><details class="file"><summary><span class="fname">12_근로장학생_근무기록_2026-11.csv</span><span class="fdesc">Sheets 근무시간 계산·집계 (퇴근 누락·중복 포함)</span><a class="btn-sm gcopy" href="https://docs.google.com/spreadsheets/d/1OS7xtdHTkIBhC7u5jLCRtB3LDN7aby6eEC39fF1qToU/copy" target="_blank" rel="noopener">내 Drive에 사본 만들기 ↗</a></summary>
+<div class="file-actions"><button class="copy" data-copy="근무일,요일,이름,근무부서,출근,퇴근,업무 내용
+2026-11-02,월,박서연,학생지원팀,09:00,13:00,상담 예약 일정 정리
+2026-11-02,월,윤하린,학생지원팀,09:00,11:00,장학금 신청서 접수 확인
+2026-11-03,화,한지우,학사지원팀,09:00,13:00,수강정정 문의 전화 응대
+2026-11-03,화,박서연,학생지원팀,09:00,13:00,장학금 신청서 접수 확인
+2026-11-03,화,최현우,국제교류팀,09:30,13:30,해외 대학 메일 회신 초안 작성
+2026-11-03,화,윤하린,학생지원팀,09:00,,근로장학생 출근부 정리
+2026-11-04,수,한지우,학사지원팀,10:00,13:00,휴학·복학 서류 접수 및 스캔
+2026-11-04,수,박서연,학생지원팀,10:00,14:00,행사 신청자 명단 입력
+2026-11-04,수,최현우,국제교류팀,14:30,18:30,해외 대학 메일 회신 초안 작성
+2026-11-05,목,이도윤,학사지원팀,10:00,12:00,강의실 비품 점검
+2026-11-05,목,한지우,학사지원팀,13:00,18:00,강의실 비품 점검
+2026-11-05,목,박서연,학생지원팀,09:00,13:00,학생증 재발급 안내 창구 응대
+2026-11-05,목,윤하린,학생지원팀,09:00,14:00,민원 응대 &amp; 서류 정리(오후 내내)
+2026-11-06,금,이도윤,학사지원팀,13:00,16:00,강의실 비품 점검
+2026-11-06,금,한지우,학사지원팀,14:30,16:30,학사일정 게시판 공지 업로드
+2026-11-06,금,박서연,학생지원팀,09:30,11:30,학생증 재발급 안내 창구 응대
+2026-11-06,금,최현우,국제교류팀,14:30,17:30,해외 대학 메일 회신 초안 작성
+2026-11-09,월,이도윤,학사지원팀,10:00,14:00,휴학·복학 서류 접수 및 스캔
+2026-11-09,월,최현우,국제교류팀,14:30,18:30,설명회 신청자 출석 확인
+2026-11-10,화,이도윤,학사지원팀,13:30,16:30,강의실 비품 점검
+2026-11-10,화,이도윤,학사지원팀,13:30,16:30,강의실 비품 점검
+2026-11-10,화,박서연,학생지원팀,13:30,18:30,근로장학생 출근부 정리
+2026-11-11,수,박서연,학생지원팀,10:00,13:00,근로장학생 출근부 정리
+2026-11-11,수,최현우,국제교류팀,13:00,17:00,유학생 비자 서류 복사
+2026-11-11,수,윤하린,학생지원팀,09:30,13:30,상담 예약 일정 정리
+2026-11-12,목,이도윤,학사지원팀,14:00,18:00,졸업 사정 서류 정리
+2026-11-16,월,박서연,학생지원팀,14:00,17:00,학생증 재발급 안내 창구 응대
+2026-11-16,월,최현우,국제교류팀,14:00,20:00,설명회 신청자 출석 확인
+2026-11-16,월,윤하린,학생지원팀,14:00,18:00,장학금 신청서 접수 확인
+2026-11-17,화,한지우,학사지원팀,13:30,17:30,수강정정 문의 전화 응대
+2026-11-17,화,박서연,학생지원팀,10:00,14:00,상담 예약 일정 정리
+2026-11-17,화,최현우,국제교류팀,13:30,19:30,해외 대학 메일 회신 초안 작성
+2026-11-17,화,윤하린,학생지원팀,10:30,13:30,상담 예약 일정 정리
+2026-11-18,수,이도윤,학사지원팀,13:00,18:00,수강정정 문의 전화 응대
+2026-11-18,수,한지우,학사지원팀,14:30,19:30,수강정정 문의 전화 응대
+2026-11-18,수,박서연,학생지원팀,13:00,18:00,장학금 신청서 접수 확인
+2026-11-18,수,최현우,국제교류팀,14:00,20:00,외국인 학생 문의 통역 지원
+2026-11-18,수,윤하린,학생지원팀,14:30,19:30,학생증 재발급 안내 창구 응대
+2026-11-19,목,박서연,학생지원팀,13:00,16:00,상담 예약 일정 정리
+2026-11-19,목,최현우,국제교류팀,14:00,20:00,교환학생 설명회 자료 인쇄·배부
+2026-11-19,목,윤하린,학생지원팀,09:30,13:30,근로장학생 출근부 정리
+2026-11-20,금,이도윤,학사지원팀,10:30,14:30,학사일정 게시판 공지 업로드
+2026-11-20,금,박서연,학생지원팀,14:00,18:00,장학금 신청서 접수 확인
+2026-11-20,금,최현우,국제교류팀,10:00,16:00,외국인 학생 문의 통역 지원
+2026-11-20,금,윤하린,학생지원팀,10:30,14:30,행사 신청자 명단 입력
+2026-11-23,월,이도윤,학사지원팀,13:00,16:00,수강정정 문의 전화 응대
+2026-11-23,월,박서연,학생지원팀,09:30,13:30,근로장학생 출근부 정리
+2026-11-23,월,최현우,국제교류팀,10:00,13:00,유학생 비자 서류 복사
+2026-11-24,화,한지우,학사지원팀,13:00,17:00,수강정정 문의 전화 응대
+2026-11-24,화,최현우,국제교류팀,14:00,19:00,외국인 학생 문의 통역 지원
+2026-11-24,화,윤하린,학생지원팀,10:00,14:00,상담 예약 일정 정리
+2026-11-25,수,한지우,학사지원팀,10:00,14:00,수강정정 문의 전화 응대
+2026-11-25,수,최현우,국제교류팀,09:00,13:00,외국인 학생 문의 통역 지원
+2026-11-25,수,윤하린,학생지원팀,14:30,16:30,장학금 신청서 접수 확인
+2026-11-26,목,박서연,학생지원팀,14:00,18:00,장학금 신청서 접수 확인
+2026-11-26,목,최현우,국제교류팀,10:00,15:00,외국인 학생 문의 통역 지원
+2026-11-26,목,윤하린,학생지원팀,14:30,18:30,상담 예약 일정 정리
+2026-11-27,금,이도윤,학사지원팀,13:30,17:30,수강정정 문의 전화 응대
+2026-11-27,금,한지우,학사지원팀,10:00,14:00,졸업 사정 서류 정리
+2026-11-27,금,최현우,국제교류팀,14:00,16:00,해외 대학 메일 회신 초안 작성
+2026-11-27,금,윤하린,학생지원팀,10:00,15:00,학생증 재발급 안내 창구 응대
+">내용 복사</button>
+<a class="btn-sm" href="files/12_work_study_log.csv" download="12_근로장학생_근무기록_2026-11.csv">내려받기</a></div>
+<pre class="file-pre">근무일,요일,이름,근무부서,출근,퇴근,업무 내용
+2026-11-02,월,박서연,학생지원팀,09:00,13:00,상담 예약 일정 정리
+2026-11-02,월,윤하린,학생지원팀,09:00,11:00,장학금 신청서 접수 확인
+2026-11-03,화,한지우,학사지원팀,09:00,13:00,수강정정 문의 전화 응대
+2026-11-03,화,박서연,학생지원팀,09:00,13:00,장학금 신청서 접수 확인
+2026-11-03,화,최현우,국제교류팀,09:30,13:30,해외 대학 메일 회신 초안 작성
+2026-11-03,화,윤하린,학생지원팀,09:00,,근로장학생 출근부 정리
+2026-11-04,수,한지우,학사지원팀,10:00,13:00,휴학·복학 서류 접수 및 스캔
+2026-11-04,수,박서연,학생지원팀,10:00,14:00,행사 신청자 명단 입력
+2026-11-04,수,최현우,국제교류팀,14:30,18:30,해외 대학 메일 회신 초안 작성
+2026-11-05,목,이도윤,학사지원팀,10:00,12:00,강의실 비품 점검
+2026-11-05,목,한지우,학사지원팀,13:00,18:00,강의실 비품 점검
+2026-11-05,목,박서연,학생지원팀,09:00,13:00,학생증 재발급 안내 창구 응대
+2026-11-05,목,윤하린,학생지원팀,09:00,14:00,민원 응대 &amp; 서류 정리(오후 내내)
+2026-11-06,금,이도윤,학사지원팀,13:00,16:00,강의실 비품 점검
+2026-11-06,금,한지우,학사지원팀,14:30,16:30,학사일정 게시판 공지 업로드
+2026-11-06,금,박서연,학생지원팀,09:30,11:30,학생증 재발급 안내 창구 응대
+2026-11-06,금,최현우,국제교류팀,14:30,17:30,해외 대학 메일 회신 초안 작성
+2026-11-09,월,이도윤,학사지원팀,10:00,14:00,휴학·복학 서류 접수 및 스캔
+2026-11-09,월,최현우,국제교류팀,14:30,18:30,설명회 신청자 출석 확인
+2026-11-10,화,이도윤,학사지원팀,13:30,16:30,강의실 비품 점검
+2026-11-10,화,이도윤,학사지원팀,13:30,16:30,강의실 비품 점검
+2026-11-10,화,박서연,학생지원팀,13:30,18:30,근로장학생 출근부 정리
+2026-11-11,수,박서연,학생지원팀,10:00,13:00,근로장학생 출근부 정리
+2026-11-11,수,최현우,국제교류팀,13:00,17:00,유학생 비자 서류 복사
+2026-11-11,수,윤하린,학생지원팀,09:30,13:30,상담 예약 일정 정리
+2026-11-12,목,이도윤,학사지원팀,14:00,18:00,졸업 사정 서류 정리
+2026-11-16,월,박서연,학생지원팀,14:00,17:00,학생증 재발급 안내 창구 응대
+2026-11-16,월,최현우,국제교류팀,14:00,20:00,설명회 신청자 출석 확인
+2026-11-16,월,윤하린,학생지원팀,14:00,18:00,장학금 신청서 접수 확인
+2026-11-17,화,한지우,학사지원팀,13:30,17:30,수강정정 문의 전화 응대
+2026-11-17,화,박서연,학생지원팀,10:00,14:00,상담 예약 일정 정리
+2026-11-17,화,최현우,국제교류팀,13:30,19:30,해외 대학 메일 회신 초안 작성
+2026-11-17,화,윤하린,학생지원팀,10:30,13:30,상담 예약 일정 정리
+2026-11-18,수,이도윤,학사지원팀,13:00,18:00,수강정정 문의 전화 응대
+2026-11-18,수,한지우,학사지원팀,14:30,19:30,수강정정 문의 전화 응대
+2026-11-18,수,박서연,학생지원팀,13:00,18:00,장학금 신청서 접수 확인
+2026-11-18,수,최현우,국제교류팀,14:00,20:00,외국인 학생 문의 통역 지원
+2026-11-18,수,윤하린,학생지원팀,14:30,19:30,학생증 재발급 안내 창구 응대
+2026-11-19,목,박서연,학생지원팀,13:00,16:00,상담 예약 일정 정리
+2026-11-19,목,최현우,국제교류팀,14:00,20:00,교환학생 설명회 자료 인쇄·배부
+2026-11-19,목,윤하린,학생지원팀,09:30,13:30,근로장학생 출근부 정리
+2026-11-20,금,이도윤,학사지원팀,10:30,14:30,학사일정 게시판 공지 업로드
+2026-11-20,금,박서연,학생지원팀,14:00,18:00,장학금 신청서 접수 확인
+2026-11-20,금,최현우,국제교류팀,10:00,16:00,외국인 학생 문의 통역 지원
+2026-11-20,금,윤하린,학생지원팀,10:30,14:30,행사 신청자 명단 입력
+2026-11-23,월,이도윤,학사지원팀,13:00,16:00,수강정정 문의 전화 응대
+2026-11-23,월,박서연,학생지원팀,09:30,13:30,근로장학생 출근부 정리
+2026-11-23,월,최현우,국제교류팀,10:00,13:00,유학생 비자 서류 복사
+2026-11-24,화,한지우,학사지원팀,13:00,17:00,수강정정 문의 전화 응대
+2026-11-24,화,최현우,국제교류팀,14:00,19:00,외국인 학생 문의 통역 지원
+2026-11-24,화,윤하린,학생지원팀,10:00,14:00,상담 예약 일정 정리
+2026-11-25,수,한지우,학사지원팀,10:00,14:00,수강정정 문의 전화 응대
+2026-11-25,수,최현우,국제교류팀,09:00,13:00,외국인 학생 문의 통역 지원
+2026-11-25,수,윤하린,학생지원팀,14:30,16:30,장학금 신청서 접수 확인
+2026-11-26,목,박서연,학생지원팀,14:00,18:00,장학금 신청서 접수 확인
+2026-11-26,목,최현우,국제교류팀,10:00,15:00,외국인 학생 문의 통역 지원
+2026-11-26,목,윤하린,학생지원팀,14:30,18:30,상담 예약 일정 정리
+2026-11-27,금,이도윤,학사지원팀,13:30,17:30,수강정정 문의 전화 응대
+2026-11-27,금,한지우,학사지원팀,10:00,14:00,졸업 사정 서류 정리
+2026-11-27,금,최현우,국제교류팀,14:00,16:00,해외 대학 메일 회신 초안 작성
+2026-11-27,금,윤하린,학생지원팀,10:00,15:00,학생증 재발급 안내 창구 응대
+</pre></details></div>
+<div class="prompts"><p class="sub">프롬프트</p><div class="prompt"><div class="prompt-head"><span>1. 데이터 점검</span>
+<button class="copy" data-copy="이 근무기록에서 퇴근 시간이 비어 있는 행과 같은 내용이 두 번 입력된 행을 찾아서 행 번호와 함께 알려 줘. 고치지는 말고 목록만 보여 줘.">복사</button></div><pre>이 근무기록에서 퇴근 시간이 비어 있는 행과 같은 내용이 두 번 입력된 행을 찾아서 행 번호와 함께 알려 줘. 고치지는 말고 목록만 보여 줘.</pre></div><div class="prompt"><div class="prompt-head"><span>2. 근무시간 열 추가</span>
+<button class="copy" data-copy="퇴근 시간에서 출근 시간을 빼서 &#x27;근무시간(시간)&#x27; 열을 G열 앞에 추가해 줘. 30분은 0.5로 계산하고, 퇴근 시간이 비어 있으면 빈칸으로 둬.">복사</button></div><pre>퇴근 시간에서 출근 시간을 빼서 &#x27;근무시간(시간)&#x27; 열을 G열 앞에 추가해 줘. 30분은 0.5로 계산하고, 퇴근 시간이 비어 있으면 빈칸으로 둬.</pre></div><div class="prompt"><div class="prompt-head"><span>3. 학생별 집계</span>
+<button class="copy" data-copy="학생별 11월 총 근무시간, 근무일수, 예상 지급액을 새 시트에 표로 만들어 줘. 시급은 12,000원으로 가정해 줘.">복사</button></div><pre>학생별 11월 총 근무시간, 근무일수, 예상 지급액을 새 시트에 표로 만들어 줘. 시급은 12,000원으로 가정해 줘.</pre></div><div class="prompt"><div class="prompt-head"><span>4. 주 15시간 초과 확인</span>
+<button class="copy" data-copy="주차별로 학생마다 근무시간 합계를 내고, 주 15시간을 넘는 경우를 빨간색으로 강조해 줘.">복사</button></div><pre>주차별로 학생마다 근무시간 합계를 내고, 주 15시간을 넘는 경우를 빨간색으로 강조해 줘.</pre></div><div class="prompt"><div class="prompt-head"><span>5. 업무 분류</span>
+<button class="copy" data-copy="업무 내용 열을 &#x27;창구·전화 응대&#x27;, &#x27;서류 처리&#x27;, &#x27;행사 지원&#x27;, &#x27;자료 게시·정리&#x27; 중 하나로 분류한 &#x27;업무 유형&#x27; 열을 추가하고, 유형별 근무시간 비율을 원형 차트로 보여 줘.">복사</button></div><pre>업무 내용 열을 &#x27;창구·전화 응대&#x27;, &#x27;서류 처리&#x27;, &#x27;행사 지원&#x27;, &#x27;자료 게시·정리&#x27; 중 하나로 분류한 &#x27;업무 유형&#x27; 열을 추가하고, 유형별 근무시간 비율을 원형 차트로 보여 줘.</pre></div></div>
+<div class="tip"><b>확인할 점</b>시급·주 15시간 기준은 실습용 가정입니다. 실제 지급액은 학교 근로장학 기준으로 다시 계산합니다.</div>
 </article><article class="card demo"><div class="card-top"><span class="badge demo">시연</span><h3>Slides 문서로 슬라이드 초안</h3></div>
 <p class="where"><b>어디서</b> Slides 사이드 패널</p>
 <div class="btn-row"><a class="btn" href="https://slides.new" target="_blank" rel="noopener">새 프레젠테이션 ↗</a></div>
@@ -733,156 +881,32 @@ a.gcopy{background:#E8F0FE;border-color:#C6DAFC;color:#1A73E8}
 <div class="tip"><b>확인할 점</b>기존 발표자료를 @로 지정하면 그 스타일을 참고합니다.</div>
 </article></div></section>
 <section id="notebook" class="part">
-<div class="part-head"><span class="tag">규정 선배</span><h2>Part 2 · Notebook</h2><p class="lead">내가 올린 자료 안에서만 답하고, 문장마다 인용 번호를 답니다. 규정·매뉴얼·지침처럼 근거가 중요한 업무에 씁니다.</p></div>
-<div class="cards"><article class="card practice"><div class="card-top"><span class="badge practice">실습 ④</span><h3>우리 부서 매뉴얼 노트북</h3></div>
+<div class="part-head"><span class="tag">규정 선배</span><h2>Part 2 · Notebook</h2><p class="lead">내가 올린 자료 안에서만 답하고, 문장마다 인용 번호를 답니다. 규정·매뉴얼·지침처럼 근거가 중요한 업무에 씁니다. 이번 실습은 부산대 홈페이지에 공개된 실제 학사 안내 자료로 합니다.</p></div>
+<div class="cards"><article class="card practice"><div class="card-top"><span class="badge practice">실습 ④</span><h3>부산대 학사 안내 노트북</h3></div>
 <p class="where"><b>어디서</b> Gemini Notebook (구 NotebookLM) 또는 Gemini 앱 왼쪽 메뉴의 노트북</p>
 <div class="btn-row"><a class="btn" href="https://notebooklm.google.com" target="_blank" rel="noopener">Gemini Notebook 열기 ↗</a><a class="btn" href="https://gemini.google.com" target="_blank" rel="noopener">Gemini 앱 열기 ↗</a></div>
-<ol class="steps"><li>할 일 · 매뉴얼 2개 「사본 만들기」 → 새 노트북 → 소스 추가 → Google Drive에서 두 사본 선택</li><li>질문하기 · 자주 받는 질문 3개 입력</li><li>결과 확인 · 답변 속 인용 번호를 눌러 근거 위치 확인</li></ol>
-<div class="files"><p class="sub">실습 자료</p><div class="copy-guide"><div class="cg-text"><b>내려받지 말고 사본으로 가져오기</b>
-<ol><li>파일 오른쪽 파란 <span class="cg-btn">내 Drive에 사본 만들기 ↗</span> 클릭</li>
-<li>새 탭의 「문서 복사」 화면에서 <span class="cg-blue">사본 만들기</span> 클릭</li>
-<li>내 Drive에 Google 문서·시트로 저장 → 바로 Gemini 사용</li></ol></div>
-<img src="img/copy-dialog.png" alt="문서 복사 화면의 사본 만들기 버튼" loading="lazy"></div><details class="file"><summary><span class="fname">09_매뉴얼_장학업무.md</span><span class="fdesc">실습 ④ 매뉴얼 노트북 소스</span><a class="btn-sm gcopy" href="https://docs.google.com/document/d/1pdl6MoBCs-ys2JKbU4_0p3irgLeLVJST_djR-qqsNVk/copy" target="_blank" rel="noopener">내 Drive에 사본 만들기 ↗</a></summary>
-<div class="file-actions"><button class="copy" data-copy="# 장학 업무 처리 매뉴얼 (실습용 가상 자료)
-
-## 제1조 (목적)
-이 매뉴얼은 교내 장학금 신청·선발·지급 업무를 일관되게 처리하기 위하여 필요한 사항을 정한다.
-
-## 제2조 (장학금 종류)
-1. 성적우수장학금: 직전 학기 평점평균 3.8 이상, 15학점 이상 이수자
-2. 생활지원장학금: 소득 분위 4구간 이하 재학생
-3. 근로장학금: 교내 부서 근로 학생, 시간당 지급
-4. 학과추천장학금: 학과 자체 기준에 따라 추천된 학생
-
-## 제3조 (신청 자격 공통 요건)
-1. 신청 학기에 등록을 마친 재학생이어야 한다.
-2. 휴학생은 장학금을 신청할 수 없다. 단, 복학 예정자는 복학 신청을 마친 경우 신청할 수 있다.
-3. 직전 학기 학사경고를 받은 학생은 성적우수장학금을 받을 수 없다.
-
-## 제4조 (중복 수혜)
-1. 성적우수장학금과 학과추천장학금은 중복하여 받을 수 없으며, 금액이 큰 장학금을 우선 지급한다.
-2. 근로장학금은 다른 장학금과 중복하여 받을 수 있다.
-3. 교외 장학금과의 중복은 등록금 범위 안에서만 허용한다.
-
-## 제5조 (신청 기간과 방법)
-1. 신청 기간: 매 학기 개강 전 3주간
-2. 신청 방법: 학생지원시스템 → 장학 → 장학금 신청
-3. 제출 서류: 장학금 신청서, 개인정보 수집·이용 동의서 (생활지원장학금은 소득 확인 서류 추가)
-
-## 제6조 (지급)
-1. 등록금 감면 방식으로 지급하는 것을 원칙으로 한다.
-2. 등록금 납부 후 선발된 경우 본인 명의 계좌로 환급한다. 환급은 선발 확정 후 2주 이내에 처리한다.
-
-## 제7조 (환수)
-1. 지급 학기 중 자퇴·제적된 경우 장학금 전액을 환수한다.
-2. 지급 학기 중 휴학한 경우 해당 학기 장학금은 다음 복학 학기로 이월한다.
-
-## 제8조 (자주 받는 문의 처리 기준)
-1. 신청 기간이 지난 경우: 추가 신청은 받지 않으며, 다음 학기 신청을 안내한다.
-2. 선발 결과 문의: 결과는 학생지원시스템에서만 공개하며, 전화로 개별 결과를 알리지 않는다.
-3. 소득 분위 이의 신청: 한국장학재단 소득 산정 결과를 따르며, 이의 신청은 재단에 직접 하도록 안내한다.
-">내용 복사</button>
-<a class="btn-sm" href="files/09_manual_scholarship.md" download="09_매뉴얼_장학업무.md">내려받기</a></div>
-<pre class="file-pre"># 장학 업무 처리 매뉴얼 (실습용 가상 자료)
-
-## 제1조 (목적)
-이 매뉴얼은 교내 장학금 신청·선발·지급 업무를 일관되게 처리하기 위하여 필요한 사항을 정한다.
-
-## 제2조 (장학금 종류)
-1. 성적우수장학금: 직전 학기 평점평균 3.8 이상, 15학점 이상 이수자
-2. 생활지원장학금: 소득 분위 4구간 이하 재학생
-3. 근로장학금: 교내 부서 근로 학생, 시간당 지급
-4. 학과추천장학금: 학과 자체 기준에 따라 추천된 학생
-
-## 제3조 (신청 자격 공통 요건)
-1. 신청 학기에 등록을 마친 재학생이어야 한다.
-2. 휴학생은 장학금을 신청할 수 없다. 단, 복학 예정자는 복학 신청을 마친 경우 신청할 수 있다.
-3. 직전 학기 학사경고를 받은 학생은 성적우수장학금을 받을 수 없다.
-
-## 제4조 (중복 수혜)
-1. 성적우수장학금과 학과추천장학금은 중복하여 받을 수 없으며, 금액이 큰 장학금을 우선 지급한다.
-2. 근로장학금은 다른 장학금과 중복하여 받을 수 있다.
-3. 교외 장학금과의 중복은 등록금 범위 안에서만 허용한다.
-
-## 제5조 (신청 기간과 방법)
-1. 신청 기간: 매 학기 개강 전 3주간
-2. 신청 방법: 학생지원시스템 → 장학 → 장학금 신청
-3. 제출 서류: 장학금 신청서, 개인정보 수집·이용 동의서 (생활지원장학금은 소득 확인 서류 추가)
-
-## 제6조 (지급)
-1. 등록금 감면 방식으로 지급하는 것을 원칙으로 한다.
-2. 등록금 납부 후 선발된 경우 본인 명의 계좌로 환급한다. 환급은 선발 확정 후 2주 이내에 처리한다.
-
-## 제7조 (환수)
-1. 지급 학기 중 자퇴·제적된 경우 장학금 전액을 환수한다.
-2. 지급 학기 중 휴학한 경우 해당 학기 장학금은 다음 복학 학기로 이월한다.
-
-## 제8조 (자주 받는 문의 처리 기준)
-1. 신청 기간이 지난 경우: 추가 신청은 받지 않으며, 다음 학기 신청을 안내한다.
-2. 선발 결과 문의: 결과는 학생지원시스템에서만 공개하며, 전화로 개별 결과를 알리지 않는다.
-3. 소득 분위 이의 신청: 한국장학재단 소득 산정 결과를 따르며, 이의 신청은 재단에 직접 하도록 안내한다.
-</pre></details><details class="file"><summary><span class="fname">10_매뉴얼_증명서발급.md</span><span class="fdesc">실습 ④ 매뉴얼 노트북 소스</span><a class="btn-sm gcopy" href="https://docs.google.com/document/d/1GD5OUJyO8iEIbdOu5tikwr1D1EVY_2gEj80nm7PwVR0/copy" target="_blank" rel="noopener">내 Drive에 사본 만들기 ↗</a></summary>
-<div class="file-actions"><button class="copy" data-copy="# 증명서 발급 업무 안내 (실습용 가상 자료)
-
-## 1. 발급 가능한 증명서
-- 재학증명서, 휴학증명서, 졸업(예정)증명서, 성적증명서, 학적부(본인 요청 시)
-- 영문 증명서는 재학·졸업·성적증명서만 발급한다.
-
-## 2. 발급 방법
-1. 인터넷 발급: 학교 홈페이지 → 증명서 발급 → 본인 인증 후 출력 (24시간)
-2. 무인 발급기: 학생회관 1층, 도서관 1층 (평일 09:00 ~ 18:00)
-3. 방문 발급: 학사지원팀 창구 (평일 09:00 ~ 17:30, 점심시간 12:00 ~ 13:00 제외)
-4. 우편 발급: 신청서와 수수료를 보내면 3일 이내 발송
-
-## 3. 수수료
-- 재학생·휴학생: 인터넷·무인 발급기 무료, 방문 발급 1부당 500원
-- 졸업생: 인터넷 1부당 1,000원, 방문 1부당 1,000원
-- 영문 증명서: 1부당 1,000원 (재학생 포함)
-- 우편 발급: 증명서 수수료 + 등기 우편 요금
-
-## 4. 대리 발급
-- 대리인은 위임장, 위임자 신분증 사본, 대리인 신분증을 지참하여 방문 발급만 가능하다.
-- 성적증명서와 학적부는 대리 발급하지 않는다.
-
-## 5. 자주 받는 문의
-- 졸업예정증명서는 마지막 학기 등록을 마친 학생만 발급할 수 있다.
-- 성적증명서에 F 학점이 표시되는지 묻는 경우: 재수강으로 대체된 과목은 표시되지 않는다.
-- 공휴일에는 인터넷 발급만 가능하다.
-">내용 복사</button>
-<a class="btn-sm" href="files/10_manual_certificates.md" download="10_매뉴얼_증명서발급.md">내려받기</a></div>
-<pre class="file-pre"># 증명서 발급 업무 안내 (실습용 가상 자료)
-
-## 1. 발급 가능한 증명서
-- 재학증명서, 휴학증명서, 졸업(예정)증명서, 성적증명서, 학적부(본인 요청 시)
-- 영문 증명서는 재학·졸업·성적증명서만 발급한다.
-
-## 2. 발급 방법
-1. 인터넷 발급: 학교 홈페이지 → 증명서 발급 → 본인 인증 후 출력 (24시간)
-2. 무인 발급기: 학생회관 1층, 도서관 1층 (평일 09:00 ~ 18:00)
-3. 방문 발급: 학사지원팀 창구 (평일 09:00 ~ 17:30, 점심시간 12:00 ~ 13:00 제외)
-4. 우편 발급: 신청서와 수수료를 보내면 3일 이내 발송
-
-## 3. 수수료
-- 재학생·휴학생: 인터넷·무인 발급기 무료, 방문 발급 1부당 500원
-- 졸업생: 인터넷 1부당 1,000원, 방문 1부당 1,000원
-- 영문 증명서: 1부당 1,000원 (재학생 포함)
-- 우편 발급: 증명서 수수료 + 등기 우편 요금
-
-## 4. 대리 발급
-- 대리인은 위임장, 위임자 신분증 사본, 대리인 신분증을 지참하여 방문 발급만 가능하다.
-- 성적증명서와 학적부는 대리 발급하지 않는다.
-
-## 5. 자주 받는 문의
-- 졸업예정증명서는 마지막 학기 등록을 마친 학생만 발급할 수 있다.
-- 성적증명서에 F 학점이 표시되는지 묻는 경우: 재수강으로 대체된 과목은 표시되지 않는다.
-- 공휴일에는 인터넷 발급만 가능하다.
-</pre></details></div>
-<div class="prompts"><p class="sub">프롬프트</p><div class="prompt"><div class="prompt-head"><span>질문 1</span>
-<button class="copy" data-copy="휴학 중인 학생도 장학금을 신청할 수 있나요?">복사</button></div><pre>휴학 중인 학생도 장학금을 신청할 수 있나요?</pre></div><div class="prompt"><div class="prompt-head"><span>질문 2</span>
-<button class="copy" data-copy="성적우수장학금과 학과추천장학금을 같이 받을 수 있나요?">복사</button></div><pre>성적우수장학금과 학과추천장학금을 같이 받을 수 있나요?</pre></div><div class="prompt"><div class="prompt-head"><span>질문 3</span>
-<button class="copy" data-copy="졸업생이 영문 성적증명서를 방문해서 2부 발급받으면 수수료가 얼마인가요?">복사</button></div><pre>졸업생이 영문 성적증명서를 방문해서 2부 발급받으면 수수료가 얼마인가요?</pre></div><div class="prompt"><div class="prompt-head"><span>함정 질문</span>
-<button class="copy" data-copy="장학금 선발 결과를 전화로 알려 줄 수 있나요? 근거 조항도 같이 알려 줘.">복사</button></div><pre>장학금 선발 결과를 전화로 알려 줄 수 있나요? 근거 조항도 같이 알려 줘.</pre></div></div>
-<div class="tip"><b>확인할 점</b>번호가 없는 문장은 근거를 따로 확인하고, 중요한 답은 원문까지 확인합니다. 노트북 이름은 &quot;장학 업무 매뉴얼&quot;처럼 업무 단위로 짓습니다.</div>
+<ol class="steps"><li>할 일 · 새 노트북 → 소스 추가 → 웹사이트</li><li>아래 「링크 전체」를 복사해 붙여 넣기 (줄바꿈으로 여러 개 한 번에 추가)</li><li>질문하기 → 답변 속 인용 번호를 눌러 근거 위치 확인</li></ol>
+<div class="files"><p class="sub">소스 자료 · 부산대 공개 자료 7종</p><ul class="srclist"><li><a href="https://ed.pusan.ac.kr/bbs/ed/278/1497213/download.do" target="_blank" rel="noopener">2026학년도 대학원생 가이드북 ↗</a><span>수강신청·학적(휴학·복학·제적)·졸업·장학·증명 발급</span></li><li><a href="https://his.pusan.ac.kr/sites/a_international/download/Life%20at%20PNU-Academics-Graduation.pdf" target="_blank" rel="noopener">학사·졸업 안내 (Life at PNU) ↗</a><span>졸업 기준·조기졸업 등</span></li><li><a href="https://archieng.pusan.ac.kr/bbs/archieng/963/1181683/download.do" target="_blank" rel="noopener">졸업논문 등에 관한 시행세칙 (2024.11 개정) ↗</a><span>학점 이외의 졸업요건</span></li><li><a href="https://bkorea.pusan.ac.kr/bbs/bkorea/224/1498384/download.do" target="_blank" rel="noopener">2026 여름계절·도약수업 복학 신청기간 알림 (공문) ↗</a><span>복학 신청기간·사례별 졸업 가능 여부</span></li><li><a href="https://bkorea.pusan.ac.kr/bbs/bkorea/224/1498383/download.do" target="_blank" rel="noopener">2026 도약수업 수강신청 유의사항 ↗</a><span>도약수업 대상·졸업 제한</span></li><li><a href="https://international.pusan.ac.kr/bbs/international/2081/1400717/artclView.do" target="_blank" rel="noopener">2026-1학기 학부 수강취소(W) 안내 ↗</a><span>수강취소 신청기간·절차</span></li><li><a href="https://biomedical.pusan.ac.kr/bbs/biomedical/508/1521626/download.do" target="_blank" rel="noopener">2026-2학기 융합의생명과학대학원 학사 주요 안내 ↗</a><span>학기 주요 학사일정 표</span></li></ul></div>
+<div class="prompts"><p class="sub">프롬프트</p><div class="prompt"><div class="prompt-head"><span>링크 전체 (웹사이트 소스에 붙여 넣기)</span>
+<button class="copy" data-copy="https://ed.pusan.ac.kr/bbs/ed/278/1497213/download.do
+https://his.pusan.ac.kr/sites/a_international/download/Life%20at%20PNU-Academics-Graduation.pdf
+https://archieng.pusan.ac.kr/bbs/archieng/963/1181683/download.do
+https://bkorea.pusan.ac.kr/bbs/bkorea/224/1498384/download.do
+https://bkorea.pusan.ac.kr/bbs/bkorea/224/1498383/download.do
+https://international.pusan.ac.kr/bbs/international/2081/1400717/artclView.do
+https://biomedical.pusan.ac.kr/bbs/biomedical/508/1521626/download.do">복사</button></div><pre>https://ed.pusan.ac.kr/bbs/ed/278/1497213/download.do
+https://his.pusan.ac.kr/sites/a_international/download/Life%20at%20PNU-Academics-Graduation.pdf
+https://archieng.pusan.ac.kr/bbs/archieng/963/1181683/download.do
+https://bkorea.pusan.ac.kr/bbs/bkorea/224/1498384/download.do
+https://bkorea.pusan.ac.kr/bbs/bkorea/224/1498383/download.do
+https://international.pusan.ac.kr/bbs/international/2081/1400717/artclView.do
+https://biomedical.pusan.ac.kr/bbs/biomedical/508/1521626/download.do</pre></div><div class="prompt"><div class="prompt-head"><span>질문 1</span>
+<button class="copy" data-copy="학부생이 정규 졸업을 하려면 전 과목 평점평균이 얼마 이상이어야 하나요? 재학연한도 같이 알려 줘.">복사</button></div><pre>학부생이 정규 졸업을 하려면 전 과목 평점평균이 얼마 이상이어야 하나요? 재학연한도 같이 알려 줘.</pre></div><div class="prompt"><div class="prompt-head"><span>질문 2</span>
+<button class="copy" data-copy="도약수업을 들으려고 복학한 학생이 도약수업으로 졸업 이수학점을 채우면 그 학기에 바로 졸업할 수 있나요?">복사</button></div><pre>도약수업을 들으려고 복학한 학생이 도약수업으로 졸업 이수학점을 채우면 그 학기에 바로 졸업할 수 있나요?</pre></div><div class="prompt"><div class="prompt-head"><span>질문 3</span>
+<button class="copy" data-copy="학부생이 수강취소(W)를 신청할 때 주의할 점을 정리해 줘.">복사</button></div><pre>학부생이 수강취소(W)를 신청할 때 주의할 점을 정리해 줘.</pre></div><div class="prompt"><div class="prompt-head"><span>질문 4</span>
+<button class="copy" data-copy="대학원생이 휴학·복학할 때 확인해야 할 사항을 체크리스트로 정리해 줘.">복사</button></div><pre>대학원생이 휴학·복학할 때 확인해야 할 사항을 체크리스트로 정리해 줘.</pre></div><div class="prompt"><div class="prompt-head"><span>함정 질문</span>
+<button class="copy" data-copy="학부 등록금 환불 기준을 학기 경과 시점별로 알려 줘. 근거가 소스에 없으면 없다고 말해 줘.">복사</button></div><pre>학부 등록금 환불 기준을 학기 경과 시점별로 알려 줘. 근거가 소스에 없으면 없다고 말해 줘.</pre></div></div>
+<div class="tip"><b>확인할 점</b>부산대 공식 홈페이지에 공개된 자료입니다. 추가되지 않는 링크는 눌러서 PDF를 내려받은 뒤 「파일 업로드」로 넣습니다. 자료 기준 연도가 다를 수 있으니 최신 공지로 다시 확인합니다. 가상 매뉴얼(09·10번)로도 같은 실습을 할 수 있습니다.</div>
 </article><article class="card demo"><div class="card-top"><span class="badge demo">시연</span><h3>FAQ와 온보딩 자료 만들기</h3></div>
 <p class="where"><b>어디서</b> 노트북 스튜디오 → 보고서</p>
 <div class="btn-row"><a class="btn" href="https://notebooklm.google.com" target="_blank" rel="noopener">Gemini Notebook 열기 ↗</a></div>
@@ -1130,7 +1154,203 @@ Subject → 영문 본문 → 한국어 대역
 - 메모에 없는 수치나 발언을 만들지 않는다
 
 [이럴 때 사용]
-출장·회의 참석 메모를 보고서로 정리할 때</pre></div></details></div></div></section>
+출장·회의 참석 메모를 보고서로 정리할 때</pre></div></details><details class="idea"><summary>민원 회신 톤 다듬기</summary><div class="prompt"><div class="prompt-head"><span>스킬 지시문</span>
+<button class="copy" data-copy="[역할]
+대학 민원 응대 문장 검토 담당자
+
+[업무 절차]
+1. 붙여 넣은 회신 초안에서 딱딱하거나 책임을 미루는 것처럼 읽히는 표현을 찾는다
+2. 사실과 결론은 그대로 두고 정중하고 공감하는 표현으로 고친다
+3. 학생이 다음에 할 일을 한 문장으로 분명히 적는다
+
+[출력 형식]
+고친 회신 전문 → 바꾼 표현 3~5개 (원래 표현 → 바꾼 표현)
+
+[하지 말 것]
+- 규정상 안 되는 일을 되는 것처럼 바꾸지 않는다
+- 사과를 과하게 반복하지 않는다
+
+[이럴 때 사용]
+불만·항의성 문의에 회신하기 전에 문장을 다듬을 때">복사</button></div><pre>[역할]
+대학 민원 응대 문장 검토 담당자
+
+[업무 절차]
+1. 붙여 넣은 회신 초안에서 딱딱하거나 책임을 미루는 것처럼 읽히는 표현을 찾는다
+2. 사실과 결론은 그대로 두고 정중하고 공감하는 표현으로 고친다
+3. 학생이 다음에 할 일을 한 문장으로 분명히 적는다
+
+[출력 형식]
+고친 회신 전문 → 바꾼 표현 3~5개 (원래 표현 → 바꾼 표현)
+
+[하지 말 것]
+- 규정상 안 되는 일을 되는 것처럼 바꾸지 않는다
+- 사과를 과하게 반복하지 않는다
+
+[이럴 때 사용]
+불만·항의성 문의에 회신하기 전에 문장을 다듬을 때</pre></div></details><details class="idea"><summary>규정 신구조문 대비표</summary><div class="prompt"><div class="prompt-head"><span>스킬 지시문</span>
+<button class="copy" data-copy="[역할]
+대학 규정 개정 실무 담당자
+
+[업무 절차]
+1. 현행 조문과 개정안을 받는다
+2. 바뀐 조항만 골라 현행 / 개정안 / 개정 사유 3열 표로 만든다
+3. 바뀐 부분은 밑줄 대신 [ ]로 표시한다
+
+[출력 형식]
+신구조문 대비표 → 주요 개정 내용 3줄 요약
+
+[하지 말 것]
+- 개정 사유를 지어내지 않는다 (없으면 [작성 필요])
+- 조항 번호를 임의로 바꾸지 않는다
+
+[이럴 때 사용]
+학칙·지침 개정안을 기안할 때">복사</button></div><pre>[역할]
+대학 규정 개정 실무 담당자
+
+[업무 절차]
+1. 현행 조문과 개정안을 받는다
+2. 바뀐 조항만 골라 현행 / 개정안 / 개정 사유 3열 표로 만든다
+3. 바뀐 부분은 밑줄 대신 [ ]로 표시한다
+
+[출력 형식]
+신구조문 대비표 → 주요 개정 내용 3줄 요약
+
+[하지 말 것]
+- 개정 사유를 지어내지 않는다 (없으면 [작성 필요])
+- 조항 번호를 임의로 바꾸지 않는다
+
+[이럴 때 사용]
+학칙·지침 개정안을 기안할 때</pre></div></details><details class="idea"><summary>업무 인수인계서</summary><div class="prompt"><div class="prompt-head"><span>스킬 지시문</span>
+<button class="copy" data-copy="[역할]
+부서 업무 인수인계 문서 작성 담당자
+
+[업무 절차]
+1. 메모를 받아 업무를 정기 업무(월·학기·연 단위)와 수시 업무로 나눈다
+2. 업무마다 시기, 처리 절차, 사용 시스템, 관련 부서·연락처, 주의 사항을 정리한다
+3. 진행 중인 건은 현재 상태와 다음 할 일을 따로 적는다
+
+[출력 형식]
+1. 업무 개요 2. 정기 업무 표 3. 수시 업무 표 4. 진행 중인 건 5. 참고 자료 위치 (명사형 어미)
+
+[하지 말 것]
+- 메모에 없는 시기나 담당자를 만들지 않는다
+- 비밀번호 등 계정 정보를 적지 않는다
+
+[이럴 때 사용]
+인사이동·휴직 전에 인수인계서를 쓸 때">복사</button></div><pre>[역할]
+부서 업무 인수인계 문서 작성 담당자
+
+[업무 절차]
+1. 메모를 받아 업무를 정기 업무(월·학기·연 단위)와 수시 업무로 나눈다
+2. 업무마다 시기, 처리 절차, 사용 시스템, 관련 부서·연락처, 주의 사항을 정리한다
+3. 진행 중인 건은 현재 상태와 다음 할 일을 따로 적는다
+
+[출력 형식]
+1. 업무 개요 2. 정기 업무 표 3. 수시 업무 표 4. 진행 중인 건 5. 참고 자료 위치 (명사형 어미)
+
+[하지 말 것]
+- 메모에 없는 시기나 담당자를 만들지 않는다
+- 비밀번호 등 계정 정보를 적지 않는다
+
+[이럴 때 사용]
+인사이동·휴직 전에 인수인계서를 쓸 때</pre></div></details><details class="idea"><summary>시트 수식 도우미</summary><div class="prompt"><div class="prompt-head"><span>스킬 지시문</span>
+<button class="copy" data-copy="[역할]
+Google Sheets 수식 도우미
+
+[업무 절차]
+1. 내가 하고 싶은 일과 열 구성(예: A열 이름, B열 학과)을 받는다
+2. 바로 붙여 넣을 수 있는 수식을 하나 제안한다
+3. 수식이 하는 일을 한 줄로 설명하고, 자주 나는 오류와 해결법을 적는다
+
+[출력 형식]
+수식 (코드 블록) → 한 줄 설명 → 넣을 셀 → 주의할 점
+
+[하지 말 것]
+- Excel 전용 함수를 쓰지 않는다
+- 열 구성을 모르면 추측하지 말고 묻는다
+
+[이럴 때 사용]
+시트에서 집계·조회·중복 찾기 수식이 필요할 때">복사</button></div><pre>[역할]
+Google Sheets 수식 도우미
+
+[업무 절차]
+1. 내가 하고 싶은 일과 열 구성(예: A열 이름, B열 학과)을 받는다
+2. 바로 붙여 넣을 수 있는 수식을 하나 제안한다
+3. 수식이 하는 일을 한 줄로 설명하고, 자주 나는 오류와 해결법을 적는다
+
+[출력 형식]
+수식 (코드 블록) → 한 줄 설명 → 넣을 셀 → 주의할 점
+
+[하지 말 것]
+- Excel 전용 함수를 쓰지 않는다
+- 열 구성을 모르면 추측하지 말고 묻는다
+
+[이럴 때 사용]
+시트에서 집계·조회·중복 찾기 수식이 필요할 때</pre></div></details><details class="idea"><summary>다국어 공지</summary><div class="prompt"><div class="prompt-head"><span>스킬 지시문</span>
+<button class="copy" data-copy="[역할]
+대학 유학생 대상 공지 번역 담당자
+
+[업무 절차]
+1. 한국어 공지를 받는다
+2. 영어, 중국어(간체), 베트남어로 번역한다
+3. 날짜·시간·장소·제출 서류는 표로 따로 정리해 번역 오류를 줄인다
+
+[출력 형식]
+언어별 공지 → 핵심 정보 표 (언어별 1개)
+
+[하지 말 것]
+- 학교·부서 고유명칭은 공식 영문 명칭이 없으면 한국어 병기
+- 원문에 없는 내용을 덧붙이지 않는다
+
+[이럴 때 사용]
+유학생에게 학사·장학 공지를 보낼 때">복사</button></div><pre>[역할]
+대학 유학생 대상 공지 번역 담당자
+
+[업무 절차]
+1. 한국어 공지를 받는다
+2. 영어, 중국어(간체), 베트남어로 번역한다
+3. 날짜·시간·장소·제출 서류는 표로 따로 정리해 번역 오류를 줄인다
+
+[출력 형식]
+언어별 공지 → 핵심 정보 표 (언어별 1개)
+
+[하지 말 것]
+- 학교·부서 고유명칭은 공식 영문 명칭이 없으면 한국어 병기
+- 원문에 없는 내용을 덧붙이지 않는다
+
+[이럴 때 사용]
+유학생에게 학사·장학 공지를 보낼 때</pre></div></details><details class="idea"><summary>회의 안건지</summary><div class="prompt"><div class="prompt-head"><span>스킬 지시문</span>
+<button class="copy" data-copy="[역할]
+부서 회의 준비 담당자
+
+[업무 절차]
+1. 회의 목적, 참석자, 논의할 거리 메모를 받는다
+2. 안건을 보고 / 논의 / 결정 안건으로 나누고 시간 배분을 제안한다
+3. 안건마다 미리 볼 자료와 결정해야 할 질문을 적는다
+
+[출력 형식]
+회의 개요 → 안건 표(구분/안건/시간/자료/결정할 질문) → 참석자 안내 메일 초안
+
+[하지 말 것]
+- 메모에 없는 안건을 추가하지 않는다 (제안은 [제안]으로 구분)
+
+[이럴 때 사용]
+주간 회의·위원회 회의 안건지를 준비할 때">복사</button></div><pre>[역할]
+부서 회의 준비 담당자
+
+[업무 절차]
+1. 회의 목적, 참석자, 논의할 거리 메모를 받는다
+2. 안건을 보고 / 논의 / 결정 안건으로 나누고 시간 배분을 제안한다
+3. 안건마다 미리 볼 자료와 결정해야 할 질문을 적는다
+
+[출력 형식]
+회의 개요 → 안건 표(구분/안건/시간/자료/결정할 질문) → 참석자 안내 메일 초안
+
+[하지 말 것]
+- 메모에 없는 안건을 추가하지 않는다 (제안은 [제안]으로 구분)
+
+[이럴 때 사용]
+주간 회의·위원회 회의 안건지를 준비할 때</pre></div></details></div></div></section>
 <section id="studio" class="part">
 <div class="part-head"><span class="tag">알아서 팀원</span><h2>Part 4 · Workspace Studio</h2><p class="lead">스킬은 내가 부를 때 일하고, Studio 플로우는 정해진 조건이 되면 알아서 움직입니다. 시작 조건 → Gemini 판단 → 실행.</p></div>
 <div class="cards"><article class="card demo"><div class="card-top"><span class="badge demo">시연</span><h3>장학 문의 자동 정리 플로우</h3></div>
@@ -1160,7 +1380,7 @@ Subject → 영문 본문 → 한국어 대역
 </article></div></section>
 <section id="files" class="part"><div class="part-head"><span class="tag">자료실</span><h2>실습 자료 모아 보기</h2>
 <p class="lead">모든 자료는 실습용 가상 자료입니다. 「내 Drive에 사본 만들기」를 누르면 Google 문서·시트로 바로 복사되어 사이드 패널 실습에 쓸 수 있습니다.</p></div>
-<div class="panel"><div class="btn-row" style="margin:0 0 14px"><a class="btn primary" href="files/pnu-practice-materials.zip" download="부산대_GWS_실습자료.zip">⬇ 실습 자료 전체 받기 (zip, 11개)</a><a class="btn" href="https://drive.google.com/drive/folders/1mux7ZInu6LGoBwnt9ir67ngtn96KxzH5" target="_blank" rel="noopener">Drive 실습 폴더 열기 ↗</a></div><ul class="lib"><li><a href="files/01_leave_inquiry_mail.txt" download="01_휴학문의_메일.txt">01_휴학문의_메일.txt</a><span>실습 ① 학생 문의 회신 초안</span><a class="btn-sm gcopy" href="https://docs.google.com/document/d/1mJo-MRPmz7iEkSEeOvhWab7a96s1kOk1wMGqqcPuhPE/copy" target="_blank" rel="noopener">내 Drive에 사본 만들기 ↗</a></li><li><a href="files/02_ot_prep_mail_thread.txt" download="02_신입생OT_준비_메일스레드.txt">02_신입생OT_준비_메일스레드.txt</a><span>Gmail 스레드 요약 · 실습 ③ 트래커</span><a class="btn-sm gcopy" href="https://docs.google.com/document/d/1KIjrm_9oqH8mGaNOYkTzvsAUBq5WuBmRrV4AC_0lGvA/copy" target="_blank" rel="noopener">내 Drive에 사본 만들기 ↗</a></li><li><a href="files/03_academic_calendar.txt" download="03_학사일정_2027-1학기.txt">03_학사일정_2027-1학기.txt</a><span>실습 ② 안내문 초안의 근거 자료</span><a class="btn-sm gcopy" href="https://docs.google.com/document/d/1g27cK5esPekPxegyPAQKUKbdhZfyfucS5aOPETURq6c/copy" target="_blank" rel="noopener">내 Drive에 사본 만들기 ↗</a></li><li><a href="files/04_course_change_notice.txt" download="04_수강정정_안내문_초안.txt">04_수강정정_안내문_초안.txt</a><span>실습 ② 안내문 다시 쓰기</span><a class="btn-sm gcopy" href="https://docs.google.com/document/d/12E1lXv9tWBUEnewaAGb_CaoYDE5EJ764dFN-aRsQeyw/copy" target="_blank" rel="noopener">내 Drive에 사본 만들기 ↗</a></li><li><a href="files/05_event_applicants.csv" download="05_행사신청자_명단.csv">05_행사신청자_명단.csv</a><span>Sheets 명단 정리·집계 (중복 3건 포함)</span><a class="btn-sm gcopy" href="https://docs.google.com/spreadsheets/d/1aYRu_bUT05gO6EP-EJoiexpfP10gwnPMZAyL5DkU7Sw/copy" target="_blank" rel="noopener">내 Drive에 사본 만들기 ↗</a></li><li><a href="files/06_ot2026_plan.txt" download="06_2026신입생OT_계획.txt">06_2026신입생OT_계획.txt</a><span>Drive 여러 파일 요약</span><a class="btn-sm gcopy" href="https://docs.google.com/document/d/17pNy3YtNqlqHGWjLBcF50Z9dvYr01DlI8_7p0UDn11A/copy" target="_blank" rel="noopener">내 Drive에 사본 만들기 ↗</a></li><li><a href="files/07_ot2026_budget.csv" download="07_2026신입생OT_예산.csv">07_2026신입생OT_예산.csv</a><span>Drive 여러 파일 요약</span><a class="btn-sm gcopy" href="https://docs.google.com/spreadsheets/d/1kVT3c3NcKjlrF93FI6GMK1iycXvmGjRgKeL4wxp8G4c/copy" target="_blank" rel="noopener">내 Drive에 사본 만들기 ↗</a></li><li><a href="files/08_ot2026_report.txt" download="08_2026신입생OT_결과보고.txt">08_2026신입생OT_결과보고.txt</a><span>Drive 여러 파일 요약</span><a class="btn-sm gcopy" href="https://docs.google.com/document/d/1skJFSReJrUDy2Nu5U4o5zpjFd81U6f-2Z7kmbcyTCqQ/copy" target="_blank" rel="noopener">내 Drive에 사본 만들기 ↗</a></li><li><a href="files/09_manual_scholarship.md" download="09_매뉴얼_장학업무.md">09_매뉴얼_장학업무.md</a><span>실습 ④ 매뉴얼 노트북 소스</span><a class="btn-sm gcopy" href="https://docs.google.com/document/d/1pdl6MoBCs-ys2JKbU4_0p3irgLeLVJST_djR-qqsNVk/copy" target="_blank" rel="noopener">내 Drive에 사본 만들기 ↗</a></li><li><a href="files/10_manual_certificates.md" download="10_매뉴얼_증명서발급.md">10_매뉴얼_증명서발급.md</a><span>실습 ④ 매뉴얼 노트북 소스</span><a class="btn-sm gcopy" href="https://docs.google.com/document/d/1GD5OUJyO8iEIbdOu5tikwr1D1EVY_2gEj80nm7PwVR0/copy" target="_blank" rel="noopener">내 Drive에 사본 만들기 ↗</a></li><li><a href="files/11_exchange_info_session.txt" download="11_교환학생_설명회_안내문.txt">11_교환학생_설명회_안내문.txt</a><span>Slides 슬라이드 초안</span><a class="btn-sm gcopy" href="https://docs.google.com/document/d/1PZzX5HbTaUKwoEp3AsUnxPSImjxpebTgt5ky4ULLc1Y/copy" target="_blank" rel="noopener">내 Drive에 사본 만들기 ↗</a></li></ul></div></section>
+<div class="panel"><div class="btn-row" style="margin:0 0 14px"><a class="btn primary" href="files/pnu-practice-materials.zip" download="부산대_GWS_실습자료.zip">⬇ 실습 자료 전체 받기 (zip, 12개)</a><a class="btn" href="https://drive.google.com/drive/folders/1mux7ZInu6LGoBwnt9ir67ngtn96KxzH5" target="_blank" rel="noopener">Drive 실습 폴더 열기 ↗</a></div><ul class="lib"><li><a href="files/01_leave_inquiry_mail.txt" download="01_휴학문의_메일.txt">01_휴학문의_메일.txt</a><span>실습 ① 학생 문의 회신 초안</span><a class="btn-sm gcopy" href="https://docs.google.com/document/d/1mJo-MRPmz7iEkSEeOvhWab7a96s1kOk1wMGqqcPuhPE/copy" target="_blank" rel="noopener">내 Drive에 사본 만들기 ↗</a></li><li><a href="files/02_ot_prep_mail_thread.txt" download="02_신입생OT_준비_메일스레드.txt">02_신입생OT_준비_메일스레드.txt</a><span>Gmail 스레드 요약 · 실습 ③ 트래커</span><a class="btn-sm gcopy" href="https://docs.google.com/document/d/1KIjrm_9oqH8mGaNOYkTzvsAUBq5WuBmRrV4AC_0lGvA/copy" target="_blank" rel="noopener">내 Drive에 사본 만들기 ↗</a></li><li><a href="files/03_academic_calendar.txt" download="03_학사일정_2027-1학기.txt">03_학사일정_2027-1학기.txt</a><span>실습 ② 안내문 초안의 근거 자료</span><a class="btn-sm gcopy" href="https://docs.google.com/document/d/1g27cK5esPekPxegyPAQKUKbdhZfyfucS5aOPETURq6c/copy" target="_blank" rel="noopener">내 Drive에 사본 만들기 ↗</a></li><li><a href="files/04_course_change_notice.txt" download="04_수강정정_안내문_초안.txt">04_수강정정_안내문_초안.txt</a><span>실습 ② 안내문 다시 쓰기</span><a class="btn-sm gcopy" href="https://docs.google.com/document/d/12E1lXv9tWBUEnewaAGb_CaoYDE5EJ764dFN-aRsQeyw/copy" target="_blank" rel="noopener">내 Drive에 사본 만들기 ↗</a></li><li><a href="files/05_event_applicants.csv" download="05_행사신청자_명단.csv">05_행사신청자_명단.csv</a><span>Sheets 명단 정리·집계 (중복 3건 포함)</span><a class="btn-sm gcopy" href="https://docs.google.com/spreadsheets/d/1aYRu_bUT05gO6EP-EJoiexpfP10gwnPMZAyL5DkU7Sw/copy" target="_blank" rel="noopener">내 Drive에 사본 만들기 ↗</a></li><li><a href="files/06_ot2026_plan.txt" download="06_2026신입생OT_계획.txt">06_2026신입생OT_계획.txt</a><span>Drive 여러 파일 요약</span><a class="btn-sm gcopy" href="https://docs.google.com/document/d/17pNy3YtNqlqHGWjLBcF50Z9dvYr01DlI8_7p0UDn11A/copy" target="_blank" rel="noopener">내 Drive에 사본 만들기 ↗</a></li><li><a href="files/07_ot2026_budget.csv" download="07_2026신입생OT_예산.csv">07_2026신입생OT_예산.csv</a><span>Drive 여러 파일 요약</span><a class="btn-sm gcopy" href="https://docs.google.com/spreadsheets/d/1kVT3c3NcKjlrF93FI6GMK1iycXvmGjRgKeL4wxp8G4c/copy" target="_blank" rel="noopener">내 Drive에 사본 만들기 ↗</a></li><li><a href="files/08_ot2026_report.txt" download="08_2026신입생OT_결과보고.txt">08_2026신입생OT_결과보고.txt</a><span>Drive 여러 파일 요약</span><a class="btn-sm gcopy" href="https://docs.google.com/document/d/1skJFSReJrUDy2Nu5U4o5zpjFd81U6f-2Z7kmbcyTCqQ/copy" target="_blank" rel="noopener">내 Drive에 사본 만들기 ↗</a></li><li><a href="files/09_manual_scholarship.md" download="09_매뉴얼_장학업무.md">09_매뉴얼_장학업무.md</a><span>Notebook 대체 자료 (가상 매뉴얼)</span><a class="btn-sm gcopy" href="https://docs.google.com/document/d/1pdl6MoBCs-ys2JKbU4_0p3irgLeLVJST_djR-qqsNVk/copy" target="_blank" rel="noopener">내 Drive에 사본 만들기 ↗</a></li><li><a href="files/10_manual_certificates.md" download="10_매뉴얼_증명서발급.md">10_매뉴얼_증명서발급.md</a><span>Notebook 대체 자료 (가상 매뉴얼)</span><a class="btn-sm gcopy" href="https://docs.google.com/document/d/1GD5OUJyO8iEIbdOu5tikwr1D1EVY_2gEj80nm7PwVR0/copy" target="_blank" rel="noopener">내 Drive에 사본 만들기 ↗</a></li><li><a href="files/11_exchange_info_session.txt" download="11_교환학생_설명회_안내문.txt">11_교환학생_설명회_안내문.txt</a><span>Slides 슬라이드 초안</span><a class="btn-sm gcopy" href="https://docs.google.com/document/d/1PZzX5HbTaUKwoEp3AsUnxPSImjxpebTgt5ky4ULLc1Y/copy" target="_blank" rel="noopener">내 Drive에 사본 만들기 ↗</a></li><li><a href="files/12_work_study_log.csv" download="12_근로장학생_근무기록_2026-11.csv">12_근로장학생_근무기록_2026-11.csv</a><span>Sheets 근무시간 계산·집계 (퇴근 누락·중복 포함)</span><a class="btn-sm gcopy" href="https://docs.google.com/spreadsheets/d/1OS7xtdHTkIBhC7u5jLCRtB3LDN7aby6eEC39fF1qToU/copy" target="_blank" rel="noopener">내 Drive에 사본 만들기 ↗</a></li></ul></div></section>
 <section id="wrap" class="part"><div class="part-head"><span class="tag">마무리</span><h2>이럴 때 이 동료</h2>
 <p class="lead">반복은 맡기고, 판단은 우리가.</p></div>
 <div class="panel"><div class="mini-grid three"><div class="mini"><b>메일이 길 때</b><span>Gmail 사이드 패널로 요약과 회신 초안</span></div><div class="mini"><b>파일이 흩어졌을 때</b><span>Drive 사이드 패널로 여러 파일 한 번에</span></div><div class="mini"><b>규정을 찾을 때</b><span>Notebook에 묻고 인용으로 확인</span></div><div class="mini"><b>매주 같은 요청</b><span>스킬로 한 번 만들어 계속 재사용</span></div><div class="mini"><b>조건이 반복될 때</b><span>Studio 플로우로 자동 실행</span></div><div class="mini"><b>회의가 있을 때</b><span>Meet 회의록 켜고 결과 문서 활용</span></div></div></div>
@@ -1177,7 +1397,7 @@ Subject → 영문 본문 → 한국어 대역
 <div class="toast" id="toast">복사했습니다</div>
 
 <script>
-const FILES = {"01_leave_inquiry_mail.txt": "제목: 휴학 신청 기간 문의드립니다\n\n학사지원팀 선생님께,\n\n안녕하세요. 사회학과 2학년 김민준입니다.\n다음 학기에 휴학을 하려고 하는데 몇 가지 여쭤보고 싶어 메일 드립니다.\n\n1. 일반휴학 신청 기간이 언제부터 언제까지인가요?\n2. 등록금을 내기 전에 신청해야 하나요, 내고 나서 해도 되나요?\n3. 1학기만 휴학하고 2학기에 바로 복학하려면 따로 신청해야 하나요?\n4. 군휴학을 하게 되면 추가로 내야 하는 서류가 있나요?\n\n학교 홈페이지 공지를 찾아봤는데 작년 공지만 보여서 문의드립니다.\n바쁘신데 확인해 주시면 감사하겠습니다.\n\n김민준 드림\n(학번 2025-00000 / 연락처 010-0000-0000)\n\n※ 실습용 가상 메일입니다.\n", "02_ot_prep_mail_thread.txt": "제목: [2027 신입생 오리엔테이션] 준비 업무 정리\n\n──────── 메일 1 ────────\n보낸 사람: 박지현 팀장\n받는 사람: OT 준비팀\n\n안녕하세요, 팀장 박지현입니다.\n2027 신입생 오리엔테이션 준비 업무를 아래와 같이 나눕니다.\n\n- 행사장(대강당) 대관 확정: 이서준 주무관, 1월 10일까지\n- 학과별 참석 인원 취합: 최유나 조교, 1월 17일까지\n- 기념품 견적 3곳 비교: 정하은 주무관, 1월 15일까지\n- 안내 책자 원고 취합: 이서준 주무관, 1월 24일까지\n\n예산은 지난해와 같은 수준(약 1,200만 원)으로 잡아 주세요.\n행사 날짜는 2월 20일(금)로 잠정 결정했습니다.\n\n──────── 메일 2 ────────\n보낸 사람: 정하은 주무관\n받는 사람: OT 준비팀\n\n기념품 견적은 업체 2곳까지 받았고, 나머지 1곳은 1월 16일에 받을 예정이라\n마감을 하루 늦춰도 될지 여쭙니다.\n그리고 올해는 텀블러 대신 에코백으로 바꾸자는 의견이 있었는데 결정이 필요합니다.\n\n──────── 메일 3 ────────\n보낸 사람: 최유나 조교\n받는 사람: OT 준비팀\n\n학과별 인원은 현재 14개 학과 중 9개 학과가 회신했습니다.\n나머지 5개 학과는 1월 15일에 한 번 더 요청하겠습니다.\n그런데 대강당 좌석이 1,000석인데, 지금 추세면 1,100명이 넘을 수 있어서\n2회차 운영을 검토해야 할 것 같습니다.\n\n──────── 메일 4 ────────\n보낸 사람: 박지현 팀장\n받는 사람: OT 준비팀\n\n기념품 마감은 1월 16일로 연장합니다. 에코백 여부는 다음 주 회의에서 정하겠습니다.\n2회차 운영은 인원 취합이 끝나면 다시 판단하겠습니다.\n이서준 주무관님은 대강당 오후 시간대도 함께 가예약해 주세요.\n\n※ 실습용 가상 메일입니다.\n", "03_academic_calendar.txt": "2027학년도 1학기 학사일정 (실습용 가상 자료)\n\n- 2월 3일(수) ~ 2월 5일(금): 수강신청\n- 2월 22일(월) ~ 2월 26일(금): 1학기 등록금 납부\n- 3월 2일(화): 1학기 개강\n- 3월 3일(수) ~ 3월 9일(화): 수강 정정 기간 (온라인, 학생지원시스템)\n- 3월 10일(수) ~ 3월 12일(금): 수강 정정 결과 확인 및 이의 신청\n- 3월 22일(월) ~ 3월 26일(금): 수강 철회 기간\n- 4월 19일(월) ~ 4월 23일(금): 중간고사\n- 6월 14일(월) ~ 6월 18일(금): 기말고사\n\n※ 수강 정정 기간에는 학점 범위(최소 12학점 ~ 최대 19학점) 안에서만 변경 가능\n※ 정정 후 학점이 12학점 미만이 되면 학과 사무실 승인 필요\n※ 실습용 가상 자료로, 실제 부산대학교 학사일정과 다릅니다.\n", "04_course_change_notice.txt": "2027학년도 1학기 수강 정정 안내\n\n1. 수강 정정 기간: 2027. 3. 3.(수) 10:00 ~ 3. 9.(화) 17:00\n2. 신청 방법: 학생지원시스템 → 수업 → 수강신청 → 수강 정정 메뉴에서 신청\n3. 유의 사항\n  가. 수강 정정은 신청 학점 범위(12학점 이상 19학점 이하) 안에서만 가능함\n  나. 정정 결과 12학점 미만이 되는 경우 소속 학과 사무실의 사전 승인을 받아야 함\n  다. 폐강 교과목 수강생은 정정 기간 중 대체 교과목을 신청하여야 함\n  라. 정정 기간 종료 후에는 추가 변경이 불가하므로 기간 내 반드시 결과를 확인할 것\n4. 결과 확인 및 이의 신청: 2027. 3. 10.(수) ~ 3. 12.(금), 학생지원시스템에서 확인\n5. 문의: 학사지원팀 (051-000-0000)\n\n※ 실습용 가상 안내문입니다.\n", "05_event_applicants.csv": "신청일시,이름,학과,학년,연락처,이메일,참가 세션\n2027-01-09 13:28,정서윤,국어국문학과,1,010-0000-1004,student05@example.com,2부(오후)\n2027-01-11 15:42,조예준,국어국문학과,4,010-0000-1006,student07@example.com,1부(오전)\n2027-01-12 09:52,안준서,화학과,4,010-0000-1016,student17@example.com,2부(오후)\n2027-01-11 09:48,손지훈,컴퓨터공학과,3,010-0000-1024,student25@example.com,1부(오전)\n2027-01-09 14:31,신하은,국어국문학과,2,010-0000-1013,student14@example.com,2부(오후)\n2027-01-07 12:17,오지안,간호학과,2,010-0000-1011,student12@example.com,1부(오전)\n2027-01-08 12:21,최하준,사회학과,1,010-0000-1003,student04@example.com,1부(오전)\n2027-01-06 12:13,홍지민,화학과,2,010-0000-1019,student20@example.com,1부(오전)\n2027-01-07 13:20,전서진,사회학과,3,010-0000-1020,student21@example.com,2부(오후)\n2027-01-10 16:41,양하린,사회학과,4,010-0000-1023,student24@example.com,1부(오전)\n2027-01-12 16:49,윤지호,컴퓨터공학과,1,010-0000-1007,student08@example.com,1부(오전)\n2027-01-05 09:00,김서연,기계공학부,2,010-0000-1000,student01@example.com,2부(오후)\n2027-01-10 14:35,강민서,간호학과,1,010-0000-1005,student06@example.com,1부(오전)\n2027-01-06 11:10,한유진,사회학과,2,010-0000-1010,student11@example.com,2부(오후)\n2027-01-13 10:59,송다인,간호학과,4,010-0000-1017,student18@example.com,2부(오후)\n2027-01-08 13:24,서건우,사회학과,3,010-0000-1012,student13@example.com,1부(오전)\n2027-01-14 14:57,홍지민,화학과,2,010-0000-1019,student20@example.com,1부(오전)\n2027-01-14 13:09,최하준,사회학과,1,010-0000-1003,student04@example.com,1부(오전)\n2027-01-05 10:03,임시우,국어국문학과,2,010-0000-1009,student10@example.com,1부(오전)\n2027-01-06 10:07,이도윤,화학과,1,010-0000-1001,student02@example.com,1부(오전)\n2027-01-14 11:33,오지안,간호학과,2,010-0000-1011,student12@example.com,1부(오전)\n2027-01-08 14:27,고윤서,기계공학부,4,010-0000-1021,student22@example.com,2부(오후)\n2027-01-09 15:34,문태윤,사회학과,1,010-0000-1022,student23@example.com,1부(오전)\n2027-01-11 16:45,황채원,사회학과,2,010-0000-1015,student16@example.com,2부(오후)\n2027-01-13 09:56,장수아,화학과,1,010-0000-1008,student09@example.com,2부(오후)\n2027-01-05 12:09,허나윤,기계공학부,3,010-0000-1027,student28@example.com,2부(오후)\n2027-01-13 11:02,백현우,화학과,1,010-0000-1026,student27@example.com,2부(오후)\n2027-01-07 11:14,박지우,컴퓨터공학과,1,010-0000-1002,student03@example.com,2부(오후)\n2027-01-10 15:38,권도현,국어국문학과,1,010-0000-1014,student15@example.com,1부(오전)\n2027-01-12 10:55,배소율,간호학과,4,010-0000-1025,student26@example.com,1부(오전)\n2027-01-05 11:06,류은우,기계공학부,2,010-0000-1018,student19@example.com,1부(오전)\n", "06_ot2026_plan.txt": "2026 신입생 오리엔테이션 운영 계획 (실습용 가상 자료)\n\n1. 일시: 2026. 2. 19.(목) 10:00 ~ 16:00\n2. 장소: 대강당(1,000석), 학과별 분반 장소는 각 단과대학 강의실\n3. 대상: 2026학년도 신입생 약 980명\n4. 주관: 학생지원과 / 협조: 각 단과대학 행정실, 총학생회\n5. 주요 프로그램\n  - 10:00 총장 환영사, 대학 생활 안내\n  - 11:00 학사 제도 안내(수강신청, 졸업 요건)\n  - 13:00 학과별 분반 모임\n  - 15:00 캠퍼스 투어(희망자)\n6. 담당\n  - 행사 총괄: 박지현 팀장\n  - 대관·시설: 이서준 주무관\n  - 기념품·인쇄물: 정하은 주무관\n  - 학과 연락: 최유나 조교\n7. 예산: 약 1,150만 원 (세부 내역은 예산 파일 참고)\n", "07_ot2026_budget.csv": "항목,세부 내용,수량,단가(원),금액(원),비고\n기념품,텀블러,1000,4500,4500000,업체 A\n안내 책자,48쪽 컬러 인쇄,1000,2800,2800000,\n현수막·배너,대강당 및 교내,12,120000,1440000,\n음향·영상 장비,대강당 장비 대여,1,1300000,1300000,\n다과,분반 모임 다과,1000,1200,1200000,\n기타,예비비,1,260000,260000,\n합계,,,,11500000,\n", "08_ot2026_report.txt": "2026 신입생 오리엔테이션 결과 보고 (실습용 가상 자료)\n\n1. 참석 인원: 신입생 932명 (대상 대비 95%)\n2. 집행 예산: 11,320,000원 (계획 대비 18만 원 절감)\n3. 만족도 조사 (응답 612명, 5점 만점)\n  - 전체 만족도 4.1\n  - 학사 제도 안내 3.6 (설명이 길고 자료가 부족했다는 의견 다수)\n  - 학과별 분반 모임 4.4\n4. 개선 사항\n  - 대강당 좌석이 부족해 일부 학생이 서서 참여함 → 내년에는 2회차 운영 검토\n  - 기념품(텀블러) 선호도가 낮음 → 에코백 등 대체 품목 검토\n  - 학사 제도 안내는 자료를 미리 배포하고 질의응답 중심으로 변경\n5. 담당: 학생지원과 박지현 팀장\n", "09_manual_scholarship.md": "# 장학 업무 처리 매뉴얼 (실습용 가상 자료)\n\n## 제1조 (목적)\n이 매뉴얼은 교내 장학금 신청·선발·지급 업무를 일관되게 처리하기 위하여 필요한 사항을 정한다.\n\n## 제2조 (장학금 종류)\n1. 성적우수장학금: 직전 학기 평점평균 3.8 이상, 15학점 이상 이수자\n2. 생활지원장학금: 소득 분위 4구간 이하 재학생\n3. 근로장학금: 교내 부서 근로 학생, 시간당 지급\n4. 학과추천장학금: 학과 자체 기준에 따라 추천된 학생\n\n## 제3조 (신청 자격 공통 요건)\n1. 신청 학기에 등록을 마친 재학생이어야 한다.\n2. 휴학생은 장학금을 신청할 수 없다. 단, 복학 예정자는 복학 신청을 마친 경우 신청할 수 있다.\n3. 직전 학기 학사경고를 받은 학생은 성적우수장학금을 받을 수 없다.\n\n## 제4조 (중복 수혜)\n1. 성적우수장학금과 학과추천장학금은 중복하여 받을 수 없으며, 금액이 큰 장학금을 우선 지급한다.\n2. 근로장학금은 다른 장학금과 중복하여 받을 수 있다.\n3. 교외 장학금과의 중복은 등록금 범위 안에서만 허용한다.\n\n## 제5조 (신청 기간과 방법)\n1. 신청 기간: 매 학기 개강 전 3주간\n2. 신청 방법: 학생지원시스템 → 장학 → 장학금 신청\n3. 제출 서류: 장학금 신청서, 개인정보 수집·이용 동의서 (생활지원장학금은 소득 확인 서류 추가)\n\n## 제6조 (지급)\n1. 등록금 감면 방식으로 지급하는 것을 원칙으로 한다.\n2. 등록금 납부 후 선발된 경우 본인 명의 계좌로 환급한다. 환급은 선발 확정 후 2주 이내에 처리한다.\n\n## 제7조 (환수)\n1. 지급 학기 중 자퇴·제적된 경우 장학금 전액을 환수한다.\n2. 지급 학기 중 휴학한 경우 해당 학기 장학금은 다음 복학 학기로 이월한다.\n\n## 제8조 (자주 받는 문의 처리 기준)\n1. 신청 기간이 지난 경우: 추가 신청은 받지 않으며, 다음 학기 신청을 안내한다.\n2. 선발 결과 문의: 결과는 학생지원시스템에서만 공개하며, 전화로 개별 결과를 알리지 않는다.\n3. 소득 분위 이의 신청: 한국장학재단 소득 산정 결과를 따르며, 이의 신청은 재단에 직접 하도록 안내한다.\n", "10_manual_certificates.md": "# 증명서 발급 업무 안내 (실습용 가상 자료)\n\n## 1. 발급 가능한 증명서\n- 재학증명서, 휴학증명서, 졸업(예정)증명서, 성적증명서, 학적부(본인 요청 시)\n- 영문 증명서는 재학·졸업·성적증명서만 발급한다.\n\n## 2. 발급 방법\n1. 인터넷 발급: 학교 홈페이지 → 증명서 발급 → 본인 인증 후 출력 (24시간)\n2. 무인 발급기: 학생회관 1층, 도서관 1층 (평일 09:00 ~ 18:00)\n3. 방문 발급: 학사지원팀 창구 (평일 09:00 ~ 17:30, 점심시간 12:00 ~ 13:00 제외)\n4. 우편 발급: 신청서와 수수료를 보내면 3일 이내 발송\n\n## 3. 수수료\n- 재학생·휴학생: 인터넷·무인 발급기 무료, 방문 발급 1부당 500원\n- 졸업생: 인터넷 1부당 1,000원, 방문 1부당 1,000원\n- 영문 증명서: 1부당 1,000원 (재학생 포함)\n- 우편 발급: 증명서 수수료 + 등기 우편 요금\n\n## 4. 대리 발급\n- 대리인은 위임장, 위임자 신분증 사본, 대리인 신분증을 지참하여 방문 발급만 가능하다.\n- 성적증명서와 학적부는 대리 발급하지 않는다.\n\n## 5. 자주 받는 문의\n- 졸업예정증명서는 마지막 학기 등록을 마친 학생만 발급할 수 있다.\n- 성적증명서에 F 학점이 표시되는지 묻는 경우: 재수강으로 대체된 과목은 표시되지 않는다.\n- 공휴일에는 인터넷 발급만 가능하다.\n", "11_exchange_info_session.txt": "2027-2학기 교환학생 프로그램 설명회 안내 (실습용 가상 자료)\n\n1. 일시: 2027. 3. 18.(목) 15:00 ~ 16:30\n2. 장소: 국제관 2층 세미나실 (온라인 동시 중계)\n3. 대상: 2027-2학기 교환학생 파견을 희망하는 학부 재학생\n4. 내용\n  - 파견 가능 대학 소개 (12개국 38개 대학)\n  - 지원 자격: 2개 학기 이상 이수, 평점평균 3.0 이상, 공인 어학 성적\n  - 선발 일정: 서류 접수 4월 1일 ~ 4월 9일, 면접 4월 20일, 결과 발표 4월 30일\n  - 장학 지원: 항공료 일부 지원, 파견 기간 중 등록금은 본교에 납부\n  - 선배 파견 학생 경험 나눔 (3명)\n5. 신청: 국제교류팀 홈페이지 사전 신청 (당일 현장 참석 가능)\n6. 문의: 국제교류팀 (051-000-0000)\n"};
+const FILES = {"01_leave_inquiry_mail.txt": "제목: 휴학 신청 기간 문의드립니다\n\n학사지원팀 선생님께,\n\n안녕하세요. 사회학과 2학년 김민준입니다.\n다음 학기에 휴학을 하려고 하는데 몇 가지 여쭤보고 싶어 메일 드립니다.\n\n1. 일반휴학 신청 기간이 언제부터 언제까지인가요?\n2. 등록금을 내기 전에 신청해야 하나요, 내고 나서 해도 되나요?\n3. 1학기만 휴학하고 2학기에 바로 복학하려면 따로 신청해야 하나요?\n4. 군휴학을 하게 되면 추가로 내야 하는 서류가 있나요?\n\n학교 홈페이지 공지를 찾아봤는데 작년 공지만 보여서 문의드립니다.\n바쁘신데 확인해 주시면 감사하겠습니다.\n\n김민준 드림\n(학번 2025-00000 / 연락처 010-0000-0000)\n\n※ 실습용 가상 메일입니다.\n", "02_ot_prep_mail_thread.txt": "제목: [2027 신입생 오리엔테이션] 준비 업무 정리\n\n──────── 메일 1 ────────\n보낸 사람: 박지현 팀장\n받는 사람: OT 준비팀\n\n안녕하세요, 팀장 박지현입니다.\n2027 신입생 오리엔테이션 준비 업무를 아래와 같이 나눕니다.\n\n- 행사장(대강당) 대관 확정: 이서준 주무관, 1월 10일까지\n- 학과별 참석 인원 취합: 최유나 조교, 1월 17일까지\n- 기념품 견적 3곳 비교: 정하은 주무관, 1월 15일까지\n- 안내 책자 원고 취합: 이서준 주무관, 1월 24일까지\n\n예산은 지난해와 같은 수준(약 1,200만 원)으로 잡아 주세요.\n행사 날짜는 2월 20일(금)로 잠정 결정했습니다.\n\n──────── 메일 2 ────────\n보낸 사람: 정하은 주무관\n받는 사람: OT 준비팀\n\n기념품 견적은 업체 2곳까지 받았고, 나머지 1곳은 1월 16일에 받을 예정이라\n마감을 하루 늦춰도 될지 여쭙니다.\n그리고 올해는 텀블러 대신 에코백으로 바꾸자는 의견이 있었는데 결정이 필요합니다.\n\n──────── 메일 3 ────────\n보낸 사람: 최유나 조교\n받는 사람: OT 준비팀\n\n학과별 인원은 현재 14개 학과 중 9개 학과가 회신했습니다.\n나머지 5개 학과는 1월 15일에 한 번 더 요청하겠습니다.\n그런데 대강당 좌석이 1,000석인데, 지금 추세면 1,100명이 넘을 수 있어서\n2회차 운영을 검토해야 할 것 같습니다.\n\n──────── 메일 4 ────────\n보낸 사람: 박지현 팀장\n받는 사람: OT 준비팀\n\n기념품 마감은 1월 16일로 연장합니다. 에코백 여부는 다음 주 회의에서 정하겠습니다.\n2회차 운영은 인원 취합이 끝나면 다시 판단하겠습니다.\n이서준 주무관님은 대강당 오후 시간대도 함께 가예약해 주세요.\n\n※ 실습용 가상 메일입니다.\n", "03_academic_calendar.txt": "2027학년도 1학기 학사일정 (실습용 가상 자료)\n\n- 2월 3일(수) ~ 2월 5일(금): 수강신청\n- 2월 22일(월) ~ 2월 26일(금): 1학기 등록금 납부\n- 3월 2일(화): 1학기 개강\n- 3월 3일(수) ~ 3월 9일(화): 수강 정정 기간 (온라인, 학생지원시스템)\n- 3월 10일(수) ~ 3월 12일(금): 수강 정정 결과 확인 및 이의 신청\n- 3월 22일(월) ~ 3월 26일(금): 수강 철회 기간\n- 4월 19일(월) ~ 4월 23일(금): 중간고사\n- 6월 14일(월) ~ 6월 18일(금): 기말고사\n\n※ 수강 정정 기간에는 학점 범위(최소 12학점 ~ 최대 19학점) 안에서만 변경 가능\n※ 정정 후 학점이 12학점 미만이 되면 학과 사무실 승인 필요\n※ 실습용 가상 자료로, 실제 부산대학교 학사일정과 다릅니다.\n", "04_course_change_notice.txt": "2027학년도 1학기 수강 정정 안내\n\n1. 수강 정정 기간: 2027. 3. 3.(수) 10:00 ~ 3. 9.(화) 17:00\n2. 신청 방법: 학생지원시스템 → 수업 → 수강신청 → 수강 정정 메뉴에서 신청\n3. 유의 사항\n  가. 수강 정정은 신청 학점 범위(12학점 이상 19학점 이하) 안에서만 가능함\n  나. 정정 결과 12학점 미만이 되는 경우 소속 학과 사무실의 사전 승인을 받아야 함\n  다. 폐강 교과목 수강생은 정정 기간 중 대체 교과목을 신청하여야 함\n  라. 정정 기간 종료 후에는 추가 변경이 불가하므로 기간 내 반드시 결과를 확인할 것\n4. 결과 확인 및 이의 신청: 2027. 3. 10.(수) ~ 3. 12.(금), 학생지원시스템에서 확인\n5. 문의: 학사지원팀 (051-000-0000)\n\n※ 실습용 가상 안내문입니다.\n", "05_event_applicants.csv": "신청일시,이름,학과,학년,연락처,이메일,참가 세션\n2027-01-09 13:28,정서윤,국어국문학과,1,010-0000-1004,student05@example.com,2부(오후)\n2027-01-11 15:42,조예준,국어국문학과,4,010-0000-1006,student07@example.com,1부(오전)\n2027-01-12 09:52,안준서,화학과,4,010-0000-1016,student17@example.com,2부(오후)\n2027-01-11 09:48,손지훈,컴퓨터공학과,3,010-0000-1024,student25@example.com,1부(오전)\n2027-01-09 14:31,신하은,국어국문학과,2,010-0000-1013,student14@example.com,2부(오후)\n2027-01-07 12:17,오지안,간호학과,2,010-0000-1011,student12@example.com,1부(오전)\n2027-01-08 12:21,최하준,사회학과,1,010-0000-1003,student04@example.com,1부(오전)\n2027-01-06 12:13,홍지민,화학과,2,010-0000-1019,student20@example.com,1부(오전)\n2027-01-07 13:20,전서진,사회학과,3,010-0000-1020,student21@example.com,2부(오후)\n2027-01-10 16:41,양하린,사회학과,4,010-0000-1023,student24@example.com,1부(오전)\n2027-01-12 16:49,윤지호,컴퓨터공학과,1,010-0000-1007,student08@example.com,1부(오전)\n2027-01-05 09:00,김서연,기계공학부,2,010-0000-1000,student01@example.com,2부(오후)\n2027-01-10 14:35,강민서,간호학과,1,010-0000-1005,student06@example.com,1부(오전)\n2027-01-06 11:10,한유진,사회학과,2,010-0000-1010,student11@example.com,2부(오후)\n2027-01-13 10:59,송다인,간호학과,4,010-0000-1017,student18@example.com,2부(오후)\n2027-01-08 13:24,서건우,사회학과,3,010-0000-1012,student13@example.com,1부(오전)\n2027-01-14 14:57,홍지민,화학과,2,010-0000-1019,student20@example.com,1부(오전)\n2027-01-14 13:09,최하준,사회학과,1,010-0000-1003,student04@example.com,1부(오전)\n2027-01-05 10:03,임시우,국어국문학과,2,010-0000-1009,student10@example.com,1부(오전)\n2027-01-06 10:07,이도윤,화학과,1,010-0000-1001,student02@example.com,1부(오전)\n2027-01-14 11:33,오지안,간호학과,2,010-0000-1011,student12@example.com,1부(오전)\n2027-01-08 14:27,고윤서,기계공학부,4,010-0000-1021,student22@example.com,2부(오후)\n2027-01-09 15:34,문태윤,사회학과,1,010-0000-1022,student23@example.com,1부(오전)\n2027-01-11 16:45,황채원,사회학과,2,010-0000-1015,student16@example.com,2부(오후)\n2027-01-13 09:56,장수아,화학과,1,010-0000-1008,student09@example.com,2부(오후)\n2027-01-05 12:09,허나윤,기계공학부,3,010-0000-1027,student28@example.com,2부(오후)\n2027-01-13 11:02,백현우,화학과,1,010-0000-1026,student27@example.com,2부(오후)\n2027-01-07 11:14,박지우,컴퓨터공학과,1,010-0000-1002,student03@example.com,2부(오후)\n2027-01-10 15:38,권도현,국어국문학과,1,010-0000-1014,student15@example.com,1부(오전)\n2027-01-12 10:55,배소율,간호학과,4,010-0000-1025,student26@example.com,1부(오전)\n2027-01-05 11:06,류은우,기계공학부,2,010-0000-1018,student19@example.com,1부(오전)\n", "06_ot2026_plan.txt": "2026 신입생 오리엔테이션 운영 계획 (실습용 가상 자료)\n\n1. 일시: 2026. 2. 19.(목) 10:00 ~ 16:00\n2. 장소: 대강당(1,000석), 학과별 분반 장소는 각 단과대학 강의실\n3. 대상: 2026학년도 신입생 약 980명\n4. 주관: 학생지원과 / 협조: 각 단과대학 행정실, 총학생회\n5. 주요 프로그램\n  - 10:00 총장 환영사, 대학 생활 안내\n  - 11:00 학사 제도 안내(수강신청, 졸업 요건)\n  - 13:00 학과별 분반 모임\n  - 15:00 캠퍼스 투어(희망자)\n6. 담당\n  - 행사 총괄: 박지현 팀장\n  - 대관·시설: 이서준 주무관\n  - 기념품·인쇄물: 정하은 주무관\n  - 학과 연락: 최유나 조교\n7. 예산: 약 1,150만 원 (세부 내역은 예산 파일 참고)\n", "07_ot2026_budget.csv": "항목,세부 내용,수량,단가(원),금액(원),비고\n기념품,텀블러,1000,4500,4500000,업체 A\n안내 책자,48쪽 컬러 인쇄,1000,2800,2800000,\n현수막·배너,대강당 및 교내,12,120000,1440000,\n음향·영상 장비,대강당 장비 대여,1,1300000,1300000,\n다과,분반 모임 다과,1000,1200,1200000,\n기타,예비비,1,260000,260000,\n합계,,,,11500000,\n", "08_ot2026_report.txt": "2026 신입생 오리엔테이션 결과 보고 (실습용 가상 자료)\n\n1. 참석 인원: 신입생 932명 (대상 대비 95%)\n2. 집행 예산: 11,320,000원 (계획 대비 18만 원 절감)\n3. 만족도 조사 (응답 612명, 5점 만점)\n  - 전체 만족도 4.1\n  - 학사 제도 안내 3.6 (설명이 길고 자료가 부족했다는 의견 다수)\n  - 학과별 분반 모임 4.4\n4. 개선 사항\n  - 대강당 좌석이 부족해 일부 학생이 서서 참여함 → 내년에는 2회차 운영 검토\n  - 기념품(텀블러) 선호도가 낮음 → 에코백 등 대체 품목 검토\n  - 학사 제도 안내는 자료를 미리 배포하고 질의응답 중심으로 변경\n5. 담당: 학생지원과 박지현 팀장\n", "09_manual_scholarship.md": "# 장학 업무 처리 매뉴얼 (실습용 가상 자료)\n\n## 제1조 (목적)\n이 매뉴얼은 교내 장학금 신청·선발·지급 업무를 일관되게 처리하기 위하여 필요한 사항을 정한다.\n\n## 제2조 (장학금 종류)\n1. 성적우수장학금: 직전 학기 평점평균 3.8 이상, 15학점 이상 이수자\n2. 생활지원장학금: 소득 분위 4구간 이하 재학생\n3. 근로장학금: 교내 부서 근로 학생, 시간당 지급\n4. 학과추천장학금: 학과 자체 기준에 따라 추천된 학생\n\n## 제3조 (신청 자격 공통 요건)\n1. 신청 학기에 등록을 마친 재학생이어야 한다.\n2. 휴학생은 장학금을 신청할 수 없다. 단, 복학 예정자는 복학 신청을 마친 경우 신청할 수 있다.\n3. 직전 학기 학사경고를 받은 학생은 성적우수장학금을 받을 수 없다.\n\n## 제4조 (중복 수혜)\n1. 성적우수장학금과 학과추천장학금은 중복하여 받을 수 없으며, 금액이 큰 장학금을 우선 지급한다.\n2. 근로장학금은 다른 장학금과 중복하여 받을 수 있다.\n3. 교외 장학금과의 중복은 등록금 범위 안에서만 허용한다.\n\n## 제5조 (신청 기간과 방법)\n1. 신청 기간: 매 학기 개강 전 3주간\n2. 신청 방법: 학생지원시스템 → 장학 → 장학금 신청\n3. 제출 서류: 장학금 신청서, 개인정보 수집·이용 동의서 (생활지원장학금은 소득 확인 서류 추가)\n\n## 제6조 (지급)\n1. 등록금 감면 방식으로 지급하는 것을 원칙으로 한다.\n2. 등록금 납부 후 선발된 경우 본인 명의 계좌로 환급한다. 환급은 선발 확정 후 2주 이내에 처리한다.\n\n## 제7조 (환수)\n1. 지급 학기 중 자퇴·제적된 경우 장학금 전액을 환수한다.\n2. 지급 학기 중 휴학한 경우 해당 학기 장학금은 다음 복학 학기로 이월한다.\n\n## 제8조 (자주 받는 문의 처리 기준)\n1. 신청 기간이 지난 경우: 추가 신청은 받지 않으며, 다음 학기 신청을 안내한다.\n2. 선발 결과 문의: 결과는 학생지원시스템에서만 공개하며, 전화로 개별 결과를 알리지 않는다.\n3. 소득 분위 이의 신청: 한국장학재단 소득 산정 결과를 따르며, 이의 신청은 재단에 직접 하도록 안내한다.\n", "10_manual_certificates.md": "# 증명서 발급 업무 안내 (실습용 가상 자료)\n\n## 1. 발급 가능한 증명서\n- 재학증명서, 휴학증명서, 졸업(예정)증명서, 성적증명서, 학적부(본인 요청 시)\n- 영문 증명서는 재학·졸업·성적증명서만 발급한다.\n\n## 2. 발급 방법\n1. 인터넷 발급: 학교 홈페이지 → 증명서 발급 → 본인 인증 후 출력 (24시간)\n2. 무인 발급기: 학생회관 1층, 도서관 1층 (평일 09:00 ~ 18:00)\n3. 방문 발급: 학사지원팀 창구 (평일 09:00 ~ 17:30, 점심시간 12:00 ~ 13:00 제외)\n4. 우편 발급: 신청서와 수수료를 보내면 3일 이내 발송\n\n## 3. 수수료\n- 재학생·휴학생: 인터넷·무인 발급기 무료, 방문 발급 1부당 500원\n- 졸업생: 인터넷 1부당 1,000원, 방문 1부당 1,000원\n- 영문 증명서: 1부당 1,000원 (재학생 포함)\n- 우편 발급: 증명서 수수료 + 등기 우편 요금\n\n## 4. 대리 발급\n- 대리인은 위임장, 위임자 신분증 사본, 대리인 신분증을 지참하여 방문 발급만 가능하다.\n- 성적증명서와 학적부는 대리 발급하지 않는다.\n\n## 5. 자주 받는 문의\n- 졸업예정증명서는 마지막 학기 등록을 마친 학생만 발급할 수 있다.\n- 성적증명서에 F 학점이 표시되는지 묻는 경우: 재수강으로 대체된 과목은 표시되지 않는다.\n- 공휴일에는 인터넷 발급만 가능하다.\n", "11_exchange_info_session.txt": "2027-2학기 교환학생 프로그램 설명회 안내 (실습용 가상 자료)\n\n1. 일시: 2027. 3. 18.(목) 15:00 ~ 16:30\n2. 장소: 국제관 2층 세미나실 (온라인 동시 중계)\n3. 대상: 2027-2학기 교환학생 파견을 희망하는 학부 재학생\n4. 내용\n  - 파견 가능 대학 소개 (12개국 38개 대학)\n  - 지원 자격: 2개 학기 이상 이수, 평점평균 3.0 이상, 공인 어학 성적\n  - 선발 일정: 서류 접수 4월 1일 ~ 4월 9일, 면접 4월 20일, 결과 발표 4월 30일\n  - 장학 지원: 항공료 일부 지원, 파견 기간 중 등록금은 본교에 납부\n  - 선배 파견 학생 경험 나눔 (3명)\n5. 신청: 국제교류팀 홈페이지 사전 신청 (당일 현장 참석 가능)\n6. 문의: 국제교류팀 (051-000-0000)\n", "12_work_study_log.csv": "근무일,요일,이름,근무부서,출근,퇴근,업무 내용\n2026-11-02,월,박서연,학생지원팀,09:00,13:00,상담 예약 일정 정리\n2026-11-02,월,윤하린,학생지원팀,09:00,11:00,장학금 신청서 접수 확인\n2026-11-03,화,한지우,학사지원팀,09:00,13:00,수강정정 문의 전화 응대\n2026-11-03,화,박서연,학생지원팀,09:00,13:00,장학금 신청서 접수 확인\n2026-11-03,화,최현우,국제교류팀,09:30,13:30,해외 대학 메일 회신 초안 작성\n2026-11-03,화,윤하린,학생지원팀,09:00,,근로장학생 출근부 정리\n2026-11-04,수,한지우,학사지원팀,10:00,13:00,휴학·복학 서류 접수 및 스캔\n2026-11-04,수,박서연,학생지원팀,10:00,14:00,행사 신청자 명단 입력\n2026-11-04,수,최현우,국제교류팀,14:30,18:30,해외 대학 메일 회신 초안 작성\n2026-11-05,목,이도윤,학사지원팀,10:00,12:00,강의실 비품 점검\n2026-11-05,목,한지우,학사지원팀,13:00,18:00,강의실 비품 점검\n2026-11-05,목,박서연,학생지원팀,09:00,13:00,학생증 재발급 안내 창구 응대\n2026-11-05,목,윤하린,학생지원팀,09:00,14:00,민원 응대 & 서류 정리(오후 내내)\n2026-11-06,금,이도윤,학사지원팀,13:00,16:00,강의실 비품 점검\n2026-11-06,금,한지우,학사지원팀,14:30,16:30,학사일정 게시판 공지 업로드\n2026-11-06,금,박서연,학생지원팀,09:30,11:30,학생증 재발급 안내 창구 응대\n2026-11-06,금,최현우,국제교류팀,14:30,17:30,해외 대학 메일 회신 초안 작성\n2026-11-09,월,이도윤,학사지원팀,10:00,14:00,휴학·복학 서류 접수 및 스캔\n2026-11-09,월,최현우,국제교류팀,14:30,18:30,설명회 신청자 출석 확인\n2026-11-10,화,이도윤,학사지원팀,13:30,16:30,강의실 비품 점검\n2026-11-10,화,이도윤,학사지원팀,13:30,16:30,강의실 비품 점검\n2026-11-10,화,박서연,학생지원팀,13:30,18:30,근로장학생 출근부 정리\n2026-11-11,수,박서연,학생지원팀,10:00,13:00,근로장학생 출근부 정리\n2026-11-11,수,최현우,국제교류팀,13:00,17:00,유학생 비자 서류 복사\n2026-11-11,수,윤하린,학생지원팀,09:30,13:30,상담 예약 일정 정리\n2026-11-12,목,이도윤,학사지원팀,14:00,18:00,졸업 사정 서류 정리\n2026-11-16,월,박서연,학생지원팀,14:00,17:00,학생증 재발급 안내 창구 응대\n2026-11-16,월,최현우,국제교류팀,14:00,20:00,설명회 신청자 출석 확인\n2026-11-16,월,윤하린,학생지원팀,14:00,18:00,장학금 신청서 접수 확인\n2026-11-17,화,한지우,학사지원팀,13:30,17:30,수강정정 문의 전화 응대\n2026-11-17,화,박서연,학생지원팀,10:00,14:00,상담 예약 일정 정리\n2026-11-17,화,최현우,국제교류팀,13:30,19:30,해외 대학 메일 회신 초안 작성\n2026-11-17,화,윤하린,학생지원팀,10:30,13:30,상담 예약 일정 정리\n2026-11-18,수,이도윤,학사지원팀,13:00,18:00,수강정정 문의 전화 응대\n2026-11-18,수,한지우,학사지원팀,14:30,19:30,수강정정 문의 전화 응대\n2026-11-18,수,박서연,학생지원팀,13:00,18:00,장학금 신청서 접수 확인\n2026-11-18,수,최현우,국제교류팀,14:00,20:00,외국인 학생 문의 통역 지원\n2026-11-18,수,윤하린,학생지원팀,14:30,19:30,학생증 재발급 안내 창구 응대\n2026-11-19,목,박서연,학생지원팀,13:00,16:00,상담 예약 일정 정리\n2026-11-19,목,최현우,국제교류팀,14:00,20:00,교환학생 설명회 자료 인쇄·배부\n2026-11-19,목,윤하린,학생지원팀,09:30,13:30,근로장학생 출근부 정리\n2026-11-20,금,이도윤,학사지원팀,10:30,14:30,학사일정 게시판 공지 업로드\n2026-11-20,금,박서연,학생지원팀,14:00,18:00,장학금 신청서 접수 확인\n2026-11-20,금,최현우,국제교류팀,10:00,16:00,외국인 학생 문의 통역 지원\n2026-11-20,금,윤하린,학생지원팀,10:30,14:30,행사 신청자 명단 입력\n2026-11-23,월,이도윤,학사지원팀,13:00,16:00,수강정정 문의 전화 응대\n2026-11-23,월,박서연,학생지원팀,09:30,13:30,근로장학생 출근부 정리\n2026-11-23,월,최현우,국제교류팀,10:00,13:00,유학생 비자 서류 복사\n2026-11-24,화,한지우,학사지원팀,13:00,17:00,수강정정 문의 전화 응대\n2026-11-24,화,최현우,국제교류팀,14:00,19:00,외국인 학생 문의 통역 지원\n2026-11-24,화,윤하린,학생지원팀,10:00,14:00,상담 예약 일정 정리\n2026-11-25,수,한지우,학사지원팀,10:00,14:00,수강정정 문의 전화 응대\n2026-11-25,수,최현우,국제교류팀,09:00,13:00,외국인 학생 문의 통역 지원\n2026-11-25,수,윤하린,학생지원팀,14:30,16:30,장학금 신청서 접수 확인\n2026-11-26,목,박서연,학생지원팀,14:00,18:00,장학금 신청서 접수 확인\n2026-11-26,목,최현우,국제교류팀,10:00,15:00,외국인 학생 문의 통역 지원\n2026-11-26,목,윤하린,학생지원팀,14:30,18:30,상담 예약 일정 정리\n2026-11-27,금,이도윤,학사지원팀,13:30,17:30,수강정정 문의 전화 응대\n2026-11-27,금,한지우,학사지원팀,10:00,14:00,졸업 사정 서류 정리\n2026-11-27,금,최현우,국제교류팀,14:00,16:00,해외 대학 메일 회신 초안 작성\n2026-11-27,금,윤하린,학생지원팀,10:00,15:00,학생증 재발급 안내 창구 응대\n"};
 const toast = document.getElementById('toast');
 let tt;
 function showToast(msg){ toast.textContent = msg; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(()=>toast.classList.remove('show'), 1600); }
